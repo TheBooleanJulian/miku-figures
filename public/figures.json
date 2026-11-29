@@ -78657,6 +78657,36 @@
     "handle": "vocaloid-hatsune-miku-3rd-season-winter-ver-taito-1"
   },
   {
+    "id": "SJ6606166229035",
+    "name": "Hatsune Miku 3rd Season Winter ver.",
+    "manufacturer": "Taito",
+    "release_date": null,
+    "year": null,
+    "type": "Prize",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": null,
+    "price_usd": 25.01,
+    "image_url": "https://cdn.shopify.com/s/files/1/0318/2649/products/2593609.jpg?v=1633955763",
+    "detail_url": "https://solarisjapan.com/products/vocaloid-hatsune-miku-3rd-season-winter-ver-taito",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Prize",
+      "Taito"
+    ],
+    "description": "",
+    "dimensions": null,
+    "material": null,
+    "barcode": "NOEAN18306365",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Figure",
+    "source": "solaris",
+    "handle": "vocaloid-hatsune-miku-3rd-season-winter-ver-taito"
+  },
+  {
     "id": "SJ6991762653227",
     "name": "Hatsune Miku 3rd Season Autumn Ver.",
     "manufacturer": "Taito",
