@@ -124,6 +124,11 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python scraper/mfl_scraper.py
 
+      # ── 4f. Guard: classifier unit tests + every saved row must pass them, so a
+      #        look-alike name (Mikumo, Mikuma, ...) can't reach main unnoticed. ──
+      - name: Verify classifier and catalogue
+        run: python scraper/test_scrapers.py
+
       # ── 5. Check if data changed ───────────────────────────────────
       - name: Check for changes
         id: changes
