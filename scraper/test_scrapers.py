@@ -48,8 +48,22 @@ class Classifier(unittest.TestCase):
         "Hatsune Miku x CuteRody Pullback Cars - Luke Magurine Peach",
         "Mikudayo- Coin Bank",
         "Mask Hook: Racing Miku 2022 Ver. 003",
+        # "miku" inside another character's name
+        "Shiranagi Mikumo - Tamago Girls Collection - PkW.K1 Kübelwagen Type 82 (Early Model) - 1/24",
+        "Shiranagi Mikumo - Egg Girls Collection (No.47) - 1/12 - Swimming Costume",
+        "Mikumo Guynemer Nendoroid Co-de",
+        "Mikuma Kantai Collection -Kan Colle- \"Ceylon Tea Party\" SQ",
+        "2nd Grade Class F Exhibitionism Club Suzu Mikuma - 1/3.5",
+        "Creator's Collection - Mikura Miu - 1/4",
+        "Nikukan Girl - Nikkan Shoujo Mikuri Mama - 1/6",
+        "Kamikuse-chan - 1/6 - Roman Ver.",
     ]
     MIKU = [
+        # Mikumo is an illustrator's brand on genuine Miku figures: the second "Miku" counts
+        "Mikumo #04 Romeo & Cinderella Miku Hatsune",
+        "Mikumo Miku Hatsune Imagination Scene Figure #06 Yume Miru Kotori",
+        "Hatsune Miku Miku No Hi Daikanshasai Hatsune Miku Live Party 2012 Mikupa",
+        "Hatsune Miku: Chibi Sitting Plush Mascot - Mikuppy Ramune (SD Ver.) (Limited Edition)",
         "Piapro Characters Trading Minifigure Series MEIKO & Miku Hatsune",
         "Love Live SNOW MIKU 2016 Stuffed SNOW MIKU 2016",
         "1/7 HATSUNE MIKU: COLORFUL STAGE! Hatsune Miku: Rose Cage Ver.",
@@ -75,6 +89,22 @@ class Classifier(unittest.TestCase):
     def test_miku_kept(self):
         for name in self.MIKU:
             self.assertIsNotNone(h.classify(name, None), name)
+
+
+class SavedData(unittest.TestCase):
+    """Guard on the committed catalogue: every saved row must pass today's classifier.
+    A scrape drops rejected rows itself, so this only fails when someone hand-edits
+    figures.json or a classifier change is committed without re-running the scrape."""
+
+    def test_every_saved_row_passes_classifier(self):
+        path = h.FIGURES_FILE
+        if not path.exists():
+            self.skipTest("no figures.json")
+        import json
+        bad = [f"{f.get('source')} {f.get('id')} {f.get('name')}"
+               for f in json.loads(path.read_text(encoding="utf-8"))
+               if h.classify(f.get("name", ""), f.get("manufacturer")) is None]
+        self.assertEqual(bad, [], "saved rows the classifier rejects")
 
 
 class Tagging(unittest.TestCase):

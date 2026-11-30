@@ -188,9 +188,12 @@ MERCH_RE = re.compile(
     r"\balbum\b|tamagotchi|flight tag|coin bank|mask hook|\busb\b|\bzgmf\b|metal robot",   # Gundam x Miku mecha
     re.I,
 )
-# "Miku" as a name, not inside Mikuru (Haruhi) or Mikuro (Shiino); Mikudayo,
-# DecoMiku and Mikuzukin still count.
-MIKU_RE = re.compile(r"miku(?!r[uo])", re.I)
+# "Miku" as a name, not inside another name: Mikuru (Haruhi), Mikuro (Shiino),
+# Mikura/Mikuri, Mikuma (Kancolle / PURE), Mikumo (Shiranagi Mikumo, Macross Delta),
+# Kamikuse. Mikudayo, DecoMiku, Mikuzukin, Mikupa and Mikuppy still count, and a
+# "Mikumo ... Miku Hatsune" title still matches on its second "Miku".
+# Add any new look-alike here and to Classifier.NOT_MIKU in test_scrapers.py.
+MIKU_RE = re.compile(r"(?<!ka)miku(?!r[uoai]|m[oa]\b)", re.I)
 # Another Vocaloid is the actual product (e.g. "... Kurumitapinui MEIKO")
 OTHER_CHARACTER_RE = re.compile(
     r"(meiko|kaito|(rin|len) kagamine|kagamine (rin|len)|luka megurine|megurine luka)\)?$", re.I)
