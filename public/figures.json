@@ -256,6 +256,35 @@
     "source": "hlj"
   },
   {
+    "id": "GSC59928",
+    "name": "POP UP PARADE SP Hatsune Miku: GLOOMY Ver. (GLOOMY x Hatsune Miku)",
+    "manufacturer": "Good Smile Company",
+    "release_date": "2027-07",
+    "year": 2027,
+    "type": "Pop Up Parade",
+    "scale": null,
+    "price_jpy": 9818,
+    "price_sgd": 94.74,
+    "image_url": "https://www.hlj.com/productimages/gsc/gsc59928_0.jpg",
+    "detail_url": "https://www.hlj.com/pop-up-parade-sp-hatsune-miku-gloomy-ver-gloomy-x-hatsune-miku-gsc59928",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Pop Up Parade",
+      "Good Smile Company",
+      "Vocaloid"
+    ],
+    "description": "",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4570232599284",
+    "mfc_owned_count": null,
+    "series": "Vocaloid",
+    "category": "Figures",
+    "item_type": "Completed Models",
+    "source": "hlj"
+  },
+  {
     "id": "GSC58204",
     "name": "1/7 Hatsune Miku: Smile x Future Ver.",
     "manufacturer": "Good Smile Company",
@@ -61728,6 +61757,40 @@
     "item_type": null,
     "source": "gsc",
     "handle": "1143798"
+  },
+  {
+    "id": "GS1142364",
+    "name": "Nendoroid Hatsune Miku: GLOOMY Ver.",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": 8800,
+    "price_sgd": null,
+    "price_usd": null,
+    "image_url": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1142364/7m8qJrQD0gHdy6usaEXzANhPwbkvijFf.jpg",
+    "detail_url": "https://www.goodsmile.com/en/product/1142364",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Good Smile Company",
+      "GLOOMY x Hatsune Miku"
+    ],
+    "description": "",
+    "dimensions": "100mm",
+    "material": "plastic",
+    "barcode": "4570232599277",
+    "jans": [
+      "4570232599277"
+    ],
+    "mfc_owned_count": null,
+    "series": "GLOOMY x Hatsune Miku",
+    "category": "Nendoroid Series, Nendoroid",
+    "item_type": null,
+    "source": "gsc",
+    "handle": "1142364"
   },
   {
     "id": "GS5326",
