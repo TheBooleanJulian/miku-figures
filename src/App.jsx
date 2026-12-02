@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, createContext, useContext } from "react";
 
 /* ──────────────────────────────────────────────────────────────────────
    CONSTANTS
@@ -7,6 +7,19 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 const FIGURES_JSON_URL = "./figures.json";
 const META_JSON_URL    = "./meta.json";
 const NEWS_JSON_URL    = "./news.json";
+const RATES_JSON_URL   = "./rates.json";   // ECB daily rates, units per EUR (fx_rates.py)
+
+// Currencies in the header picker. Prices are shown in the chosen one, converted
+// from the vendor's currency when needed.
+const CURRENCIES = {
+  SGD: { prefix: "S$" },  USD: { prefix: "US$" }, JPY: { prefix: "¥", digits: 0 },
+  EUR: { prefix: "€" },   GBP: { prefix: "£" },   AUD: { prefix: "A$" },
+  CAD: { prefix: "C$" },  HKD: { prefix: "HK$" }, MYR: { prefix: "RM" },
+  PHP: { prefix: "₱" },
+};
+const DEFAULT_CURRENCY = "SGD";
+// Used until rates.json loads, or if it can't (approximate, Dec 2026).
+const FALLBACK_RATES = { EUR: 1, SGD: 1.41, USD: 1.09, JPY: 174 };
 // Announcement sources (news_scraper.py). `id` matches each entry's `source`.
 const NEWS_SOURCES = {
   piapro: { name: "Crypton official blog", url: "https://blog.piapro.net/" },
@@ -71,26 +84,42 @@ const DEMO_FIGURES = Array.from({ length: 24 }, (_, i) => {
    HELPERS
 ────────────────────────────────────────────────────────────────────── */
 
-function fmtSGD(n) {
-  if (!n) return null;
-  return new Intl.NumberFormat("en-SG", { style: "currency", currency: "SGD" }).format(n);
-}
-
-// Approximate rate, used only to sort/filter USD-priced rows alongside SGD ones.
-const USD_TO_SGD = 1.3;
-const JPY_TO_SGD = 0.0088;
-const priceSGD = f => f.price_sgd || (f.price_usd ? f.price_usd * USD_TO_SGD : f.price_jpy ? f.price_jpy * JPY_TO_SGD : null);
-
-// Price for display: SGD when the vendor gave one (HLJ, Latendo), else USD (Solaris,
-// Nin-Nin-Game), else JPY (Good Smile Company's retail price).
-function fmtPrice(fig) {
-  if (fig.price_sgd) return fmtSGD(fig.price_sgd);
-  if (fig.price_usd) return "US" + new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(fig.price_usd);
-  if (fig.price_jpy) return "¥" + new Intl.NumberFormat("en-US").format(fig.price_jpy);
+// The vendor's own price: SGD (HLJ, Latendo), else USD (Solaris, Nin-Nin-Game),
+// else JPY (Good Smile Company, MyFigureList). [amount, currency] or null.
+function vendorPrice(f) {
+  if (f.price_sgd) return [f.price_sgd, "SGD"];
+  if (f.price_usd) return [f.price_usd, "USD"];
+  if (f.price_jpy) return [f.price_jpy, "JPY"];
   return null;
 }
 
-function sortFigures(list, mode) {
+// Price in `cur`: the vendor's own figure when it has one in that currency, else
+// the vendor price converted with `rates` (units per EUR).
+function priceIn(f, cur, rates) {
+  const own = { SGD: f.price_sgd, USD: f.price_usd, JPY: f.price_jpy }[cur];
+  if (own) return own;
+  const vp = vendorPrice(f);
+  if (!vp || !rates[vp[1]] || !rates[cur]) return null;
+  return vp[0] / rates[vp[1]] * rates[cur];
+}
+
+function fmtMoney(n, cur) {
+  if (n == null) return null;
+  const c = CURRENCIES[cur] || {};
+  const d = c.digits ?? 2;
+  return (c.prefix || `${cur} `) +
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+}
+
+// Selected currency + rates, read by every component that shows a price.
+const MoneyContext = createContext({ currency: DEFAULT_CURRENCY, rates: FALLBACK_RATES });
+function useMoney() {
+  const { currency, rates } = useContext(MoneyContext);
+  return fig => fmtMoney(priceIn(fig, currency, rates), currency);
+}
+
+function sortFigures(list, mode, rates) {
+  const sgd = f => priceIn(f, "SGD", rates);
   return [...list].sort((a, b) => {
     switch (mode) {
       case "date-desc":  return (b.release_date || "0").localeCompare(a.release_date || "0");
@@ -98,8 +127,8 @@ function sortFigures(list, mode) {
       case "name-asc":   return a.name.localeCompare(b.name);
       case "name-desc":  return b.name.localeCompare(a.name);
       case "maker-asc":  return (a.manufacturer || "").localeCompare(b.manufacturer || "");
-      case "price-desc": return (priceSGD(b) || 0) - (priceSGD(a) || 0);
-      case "price-asc":  return (priceSGD(a) || Infinity) - (priceSGD(b) || Infinity);
+      case "price-desc": return (sgd(b) || 0) - (sgd(a) || 0);
+      case "price-asc":  return (sgd(a) || Infinity) - (sgd(b) || Infinity);
       default: return 0;
     }
   });
@@ -192,6 +221,7 @@ function Thumbnail({ src, name, fit = "cover" }) {
 }
 
 function FigureCard({ fig, onOpen }) {
+  const money = useMoney();
   const open = () => onOpen(fig);
   return (
     <article className="card" tabIndex={0} role="button" aria-label={fig.name}
@@ -210,7 +240,7 @@ function FigureCard({ fig, onOpen }) {
         <div className="card__name">{fig.name}</div>
         <div className="card__meta">
           <span className="card__maker">{fig.manufacturer || "—"}</span>
-          <span className="mono-sm card__price">{fig.scale || fmtPrice(fig) || ""}</span>
+          <span className="mono-sm card__price">{money(fig) || "—"}</span>
         </div>
       </div>
     </article>
@@ -238,6 +268,7 @@ function AnnouncementCard({ item }) {
 }
 
 function FigureRow({ fig, onOpen }) {
+  const money = useMoney();
   const open = () => onOpen(fig);
   return (
     <div className="row" tabIndex={0} role="button" aria-label={fig.name}
@@ -253,7 +284,7 @@ function FigureRow({ fig, onOpen }) {
       <span className="badge badge--sm">{fig.type}</span>
       <span className="mono-sm row__col row__year">{fig.year || "—"}</span>
       <span className="mono-sm row__col row__scale">{fig.scale || ""}</span>
-      <span className="mono-sm row__col row__price">{fmtPrice(fig) || "—"}</span>
+      <span className="mono-sm row__col row__price">{money(fig) || "—"}</span>
     </div>
   );
 }
@@ -266,12 +297,19 @@ function DetailModal({ fig, onClose }) {
   }, [onClose]);
 
   const vendor = vendorOf(fig.source);
+  const { currency } = useContext(MoneyContext);
+  const money = useMoney();
+  // Converted prices also show what the vendor actually charges
+  const vp = vendorPrice(fig);
+  const converted = vp && vp[1] !== currency &&
+    !{ SGD: fig.price_sgd, USD: fig.price_usd, JPY: fig.price_jpy }[currency];
+  const price = money(fig) && (converted ? `≈ ${money(fig)} (vendor: ${fmtMoney(vp[0], vp[1])})` : money(fig));
   const specs = [
     { label: "Manufacturer", value: fig.manufacturer },
     { label: "Release date", value: fig.release_date, mono: true },
     { label: "Type",         value: fig.type },
     { label: "Scale",        value: fig.scale, mono: true },
-    { label: "Price",        value: fmtPrice(fig), mono: true },
+    { label: "Price",        value: price, mono: true },
     { label: "Illustrator",  value: fig.illustrator },
     { label: "Dimensions",   value: fig.dimensions, mono: true },
     { label: "Material",     value: fig.material },
@@ -470,6 +508,11 @@ export default function MikuFigureArchive() {
   const [figures, setFigures]     = useState([]);
   const [meta, setMeta]           = useState(null);
   const [news, setNews]           = useState([]);
+  const [rates, setRates]         = useState(FALLBACK_RATES);
+  const [currency, setCurrencyState] = useState(() => {
+    const saved = readPref("currency", DEFAULT_CURRENCY);
+    return CURRENCIES[saved] ? saved : DEFAULT_CURRENCY;
+  });
   const [loading, setLoading]     = useState(true);
   const [usingDemo, setUsingDemo] = useState(false);
 
@@ -493,11 +536,14 @@ export default function MikuFigureArchive() {
   useEffect(() => {
     async function load() {
       try {
-        const [figRes, metaRes, newsRes] = await Promise.all([
+        const [figRes, metaRes, newsRes, ratesRes] = await Promise.all([
           fetch(FIGURES_JSON_URL),
           fetch(META_JSON_URL).catch(() => null),
           fetch(NEWS_JSON_URL).catch(() => null),
+          fetch(RATES_JSON_URL).catch(() => null),
         ]);
+        const loaded = ratesRes?.ok ? (await ratesRes.json().catch(() => null))?.rates : null;
+        if (loaded?.SGD && loaded?.USD && loaded?.JPY) setRates(loaded);
         if (!figRes.ok) throw new Error("figures.json not found");
         setFigures(await figRes.json());
         if (metaRes?.ok) setMeta(await metaRes.json());
@@ -537,10 +583,13 @@ export default function MikuFigureArchive() {
     if (upcoming) list = list.filter(isUpcoming);
     if (priceMax !== "") {
       const max = parseInt(priceMax);
-      list = list.filter(f => !priceSGD(f) || priceSGD(f) <= max);
+      list = list.filter(f => { const p = priceIn(f, "SGD", rates); return !p || p <= max; });
     }
-    return sortFigures(list, sortBy);
-  }, [figures, search, typeFilter, makerFilter, eventFilters, illustratorFilters, yearFrom, yearTo, upcoming, priceMax, sortBy]);
+    return sortFigures(list, sortBy, rates);
+  }, [figures, search, typeFilter, makerFilter, eventFilters, illustratorFilters, yearFrom, yearTo, upcoming, priceMax, sortBy, rates]);
+
+  const setCurrency = useCallback(cur => { setCurrencyState(cur); writePref("currency", cur); }, []);
+  const money = useMemo(() => ({ currency, rates }), [currency, rates]);
 
   const months = useMemo(() => viewMode === "calendar" ? groupByMonth(filtered, sortBy === "date-asc") : [],
     [viewMode, filtered, sortBy]);
@@ -578,7 +627,7 @@ export default function MikuFigureArchive() {
 
   /* ── MAIN RENDER ── */
   return (
-    <>
+    <MoneyContext.Provider value={money}>
       {/* ── HEADER ── */}
       <header className="app-head">
         <div className="app-head__inner">
@@ -593,7 +642,14 @@ export default function MikuFigureArchive() {
                 </div>
               </div>
             </div>
-            <ThemeToggle />
+            <div className="app-head__actions">
+              <select className="input input--mono app-head__currency" value={currency}
+                onChange={e => setCurrency(e.target.value)} aria-label="Currency"
+                title="Prices are converted from each vendor's currency at the ECB daily rate">
+                {Object.keys(CURRENCIES).filter(c => rates[c]).map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+              <ThemeToggle />
+            </div>
           </div>
 
           {usingDemo && (
@@ -773,6 +829,6 @@ export default function MikuFigureArchive() {
       </footer>
 
       {selected &&<DetailModal fig={selected} onClose={() => setSelected(null)} />}
-    </>
+    </MoneyContext.Provider>
   );
 }
