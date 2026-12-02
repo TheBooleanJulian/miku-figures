@@ -633,7 +633,7 @@ export default function MikuFigureArchive() {
         <div className="app-head__inner">
           <div className="app-head__top">
             <div className="brand">
-              <img src="/logo.png" alt="" className="brand__logo" />
+              <img src="/logo.png?v=2" alt="" className="brand__logo" />
               <div>
                 <h1 className="brand__title">Miku Figures</h1>
                 <div className="brand__sub">
