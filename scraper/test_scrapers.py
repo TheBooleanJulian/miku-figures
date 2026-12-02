@@ -57,6 +57,9 @@ class Classifier(unittest.TestCase):
         "Creator's Collection - Mikura Miu - 1/4",
         "Nikukan Girl - Nikkan Shoujo Mikuri Mama - 1/6",
         "Kamikuse-chan - 1/6 - Roman Ver.",
+        # Insight's original character, not the Vocaloid
+        "Ura Koi Bunny Girl - Hatsujou Usagi Miku - 1/4",
+        "Ura Koi Bunny Girl - Hatsujou Usagi Miku - 1/6",
     ]
     MIKU = [
         # Mikumo is an illustrator's brand on genuine Miku figures: the second "Miku" counts
