@@ -226,10 +226,11 @@ PJSK_LABEL_RE = re.compile(
     r"feat\.?\s*(?:hatsune miku|miku hatsune)|\([^)]*colorful stage[^)]*\)|"
     r"(?:hatsune miku|miku hatsune)\s*:?\s*colorful stage!?|"
     r"the broken (?:world|sekai) and (?:the )?miku who can'?\s?t sing|miku who can'?\s?t sing", re.I)
-# Other characters who happen to be called Miku (Nakano Miku, Miku Maekawa, ...)
+# Other characters who happen to be called Miku (Nakano Miku, Miku Maekawa,
+# Insight's "Ura Koi Bunny Girl - Hatsujou Usagi Miku", ...)
 NOT_VOCALOID_RE = re.compile(
     r"quintessential|nakano|maekawa|izayoi|miku ogawa|date a live|idolm@?ster|love live|"
-    r"mikuru|mikuro|haruhi|shiino", re.I)
+    r"mikuru|mikuro|haruhi|shiino|ura koi|hatsujou usagi", re.I)
 HATSUNE_RE = re.compile(r"hatsune|hastune", re.I)
 # Name signals that an item is the Vocaloid even if HLJ files it under another series
 VOCALOID_NAME_RE = re.compile(
