@@ -6,6 +6,12 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 
 const FIGURES_JSON_URL = "./figures.json";
 const META_JSON_URL    = "./meta.json";
+const NEWS_JSON_URL    = "./news.json";
+// Announcement sources (news_scraper.py). `id` matches each entry's `source`.
+const NEWS_SOURCES = {
+  piapro: { name: "Crypton official blog", url: "https://blog.piapro.net/" },
+  bsp:    { name: "Bandai Spirits prize",  url: "https://bsp-prize.jp/" },
+};
 const YEAR_MIN = 2007;
 // Upper bound of the year filter; leaves room for announced pre-orders.
 const YEAR_MAX = new Date().getFullYear() + 2;
@@ -211,6 +217,26 @@ function FigureCard({ fig, onOpen }) {
   );
 }
 
+// An announced figure: not at retailers yet, so the card links out to the announcement.
+function AnnouncementCard({ item }) {
+  const src = NEWS_SOURCES[item.source];
+  return (
+    <a className="card card--link" href={item.url} target="_blank" rel="noopener noreferrer">
+      <div className="card__img card__img--square">
+        <Thumbnail src={item.image_url} name={item.title} fit="contain" />
+        <span className="badge badge--sm card__type">{item.kind === "prize" ? "Prize" : "Announced"}</span>
+      </div>
+      <div className="card__body">
+        <div className="card__name card__name--long">{item.title}</div>
+        <div className="mono-sm card__price">{item.release_month ? monthLabel(item.release_month) : "Release TBA"}</div>
+        <div className="card__meta">
+          <span className="card__maker">{src?.name || item.source} · {item.announced}</span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
 function FigureRow({ fig, onOpen }) {
   const open = () => onOpen(fig);
   return (
@@ -396,7 +422,7 @@ function Item({ label, count, onClick, sub }) {
   );
 }
 
-function ExplorePanel({ types, themes, upcomingCount, onType, onTheme, onPick, onHide }) {
+function ExplorePanel({ types, themes, upcomingCount, announcedCount, onType, onTheme, onPick, onHide }) {
   return (
     <section className="panel explore" aria-labelledby="explore-title">
       <h2 id="explore-title" className="panel__title">
@@ -415,6 +441,9 @@ function ExplorePanel({ types, themes, upcomingCount, onType, onTheme, onPick, o
         <div>
           <div className="label explore__head">Browse</div>
           <ul>
+            {announcedCount > 0 && (
+              <Item label="Just announced" sub="Not at retailers yet" count={announcedCount} onClick={() => onPick("announced")} />
+            )}
             <Item label="Release calendar" sub="Upcoming, by month" count={upcomingCount} onClick={() => onPick("calendar")} />
             <Item label="Newest" sub="Latest releases first" onClick={() => onPick("newest")} />
             <Item label="Cheapest first" sub="Price low to high" onClick={() => onPick("cheapest")} />
@@ -440,6 +469,7 @@ function writePref(key, value) {
 export default function MikuFigureArchive() {
   const [figures, setFigures]     = useState([]);
   const [meta, setMeta]           = useState(null);
+  const [news, setNews]           = useState([]);
   const [loading, setLoading]     = useState(true);
   const [usingDemo, setUsingDemo] = useState(false);
 
@@ -463,13 +493,15 @@ export default function MikuFigureArchive() {
   useEffect(() => {
     async function load() {
       try {
-        const [figRes, metaRes] = await Promise.all([
+        const [figRes, metaRes, newsRes] = await Promise.all([
           fetch(FIGURES_JSON_URL),
           fetch(META_JSON_URL).catch(() => null),
+          fetch(NEWS_JSON_URL).catch(() => null),
         ]);
         if (!figRes.ok) throw new Error("figures.json not found");
         setFigures(await figRes.json());
         if (metaRes?.ok) setMeta(await metaRes.json());
+        if (newsRes?.ok) setNews((await newsRes.json().catch(() => null))?.items || []);
       } catch {
         // Fall back to demo data so the UI is always usable
         setFigures(DEMO_FIGURES);
@@ -527,6 +559,7 @@ export default function MikuFigureArchive() {
   const setExplore = useCallback(open => { setExploreOpen(open); writePref("explore", open ? "open" : "hidden"); }, []);
   const explorePick = useCallback(pick => {
     if (pick === "calendar") { setUpcoming(true); setSortBy("date-asc"); setViewMode("calendar"); }
+    if (pick === "announced") setViewMode("announced");
     if (pick === "newest")   setSortBy("date-desc");
     if (pick === "cheapest") setSortBy("price-asc");
     if (pick === "under50")  { setPriceMax("50"); setSortBy("price-asc"); }
@@ -661,14 +694,30 @@ export default function MikuFigureArchive() {
               {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
             <div className="segmented" role="group" aria-label="View">
-              {[["grid", "Grid"], ["list", "List"], ["calendar", "Calendar"]].map(([mode, label]) => (
-                <button key={mode} className="btn" aria-pressed={viewMode === mode} onClick={() => setViewMode(mode)}>{label}</button>
-              ))}
+              {[["grid", "Grid"], ["list", "List"], ["calendar", "Calendar"], ...(news.length ? [["announced", "Announced"]] : [])]
+                .map(([mode, label]) => (
+                  <button key={mode} className="btn" aria-pressed={viewMode === mode} onClick={() => setViewMode(mode)}>{label}</button>
+                ))}
             </div>
           </div>
 
+          {viewMode === "announced" ? (
+            <>
+              <div className="resultline">
+                <span>
+                  <strong className="mono">{news.length}</strong> upcoming figures announced but not at retailers yet,
+                  from {Object.values(NEWS_SOURCES).map((s, i) => (
+                    <span key={s.url}>{i ? " and " : ""}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></span>
+                  ))}. Filters don't apply here.
+                </span>
+              </div>
+              <div className="grid">
+                {news.map(item => <AnnouncementCard key={item.id} item={item} />)}
+              </div>
+            </>
+          ) : <>
           {!hasFilters && (exploreOpen ? (
-            <ExplorePanel types={exploreTypes} themes={exploreThemes} upcomingCount={upcomingCount}
+            <ExplorePanel types={exploreTypes} themes={exploreThemes} upcomingCount={upcomingCount} announcedCount={news.length}
               onType={setTypeFilter} onTheme={toggleEvent} onPick={explorePick} onHide={() => setExplore(false)} />
           ) : (
             <button className="btn btn--sm btn--ghost explore__show" onClick={() => setExplore(true)}>Show explore</button>
@@ -715,6 +764,7 @@ export default function MikuFigureArchive() {
               {filtered.map(fig => <FigureRow key={fig.id} fig={fig} onOpen={setSelected} />)}
             </div>
           )}
+          </>}
         </main>
       </div>
 
