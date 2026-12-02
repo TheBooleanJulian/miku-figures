@@ -10,6 +10,7 @@ import latendo_scraper as L
 import ninnin_scraper as N
 import gsc_scraper as G
 import mfl_scraper as M
+import news_scraper as NS
 
 
 def key(name, scale=None, typ=None):
@@ -438,6 +439,81 @@ class MyFigureList(unittest.TestCase):
                                "jans": ["1111111111111", "4582191965673"], "scale": None, "type": "Nendoroid"}])
         self.assertTrue(M.duplicate(row, others))
         self.assertFalse(M.duplicate(row, M.OtherRows([])))
+
+
+PIAPRO_FEED = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+<item><title>グッドスマイルカンパニーより「ねんどろいど 初音ミク 気まぐれメルシィVer.」が登場！</title>
+ <link>https://blog.piapro.net/2026/11/as2611261.html</link><guid isPermaLink="false">https://blog.piapro.net/?p=101</guid>
+ <pubDate>Thu, 26 Nov 2026 03:00:00 +0000</pubDate><category>グッズ</category><category>フィギュア</category>
+ <content:encoded><![CDATA[<img src="https://s.w.org/images/core/emoji/x.png"><img src="https://blog.piapro.net/wp-content/a.jpg">
+ <p>発売時期：2027年6月予定</p>]]></content:encoded></item>
+<item><title>グッドスマイルカンパニーより「G.S.Collection KAITO チャイナスタイルVer.」が登場！</title>
+ <link>https://blog.piapro.net/2026/10/k.html</link><guid>https://blog.piapro.net/?p=102</guid>
+ <pubDate>Tue, 13 Oct 2026 03:00:00 +0000</pubDate><category>フィギュア</category>
+ <content:encoded><![CDATA[<p>初音ミクシリーズより KAITO が登場。2027年9月頃発売</p>]]></content:encoded></item>
+<item><title>グッドスマイルカンパニーより『モニタリング』のねんどろいどが登場！</title>
+ <link>https://blog.piapro.net/2026/08/m.html</link><guid>https://blog.piapro.net/?p=103</guid>
+ <pubDate>Wed, 19 Aug 2026 03:00:00 +0000</pubDate><category>フィギュア</category>
+ <content:encoded><![CDATA[<p>ねんどろいど 初音ミク モニタリングVer. 2027年1月予定</p>]]></content:encoded></item>
+<item><title>「フリューくじ 初音ミク」発売！</title>
+ <link>https://blog.piapro.net/2026/11/f.html</link><guid>https://blog.piapro.net/?p=104</guid>
+ <pubDate>Fri, 20 Nov 2026 03:00:00 +0000</pubDate><category>くじ</category>
+ <content:encoded><![CDATA[<p>2026年11月28日発売</p>]]></content:encoded></item>
+</channel></rss>"""
+
+BSP_PAGE = """<div class="products_list">
+<div class="products_item"><a href="/item/2784576/">
+  <figure class="products_img"><img src="/files_thumbnail/item/2027.04/2784576_a.jpg/250w_250h.jpg" alt="" loading="lazy"></figure>
+<p class="products_name">初音ミク BANPRESTO EVOLVE Classical tuning フィギュア</p>
+<p class="products_date">2027年4月27日（木）<br />より順次登場予定</p></a></div>
+<div class="products_item"><a href="/item/2839445/">
+  <figure class="products_img"><img src="/files_thumbnail/item/2027.04/2839445_b.jpg/250w_250h.jpg" alt="" loading="lazy"></figure>
+<p class="products_name">初音ミク ちびぐるみ～HATSUNE MIKU COLLECTION～vol.1</p>
+<p class="products_date">2027年4月<br />登場予定</p></a></div>
+</div>"""
+
+
+class Announcements(unittest.TestCase):
+    import datetime as dt
+    TODAY = dt.date(2026, 12, 2)
+
+    def test_piapro_keeps_miku_figure_posts_only(self):
+        items = NS.parse_piapro_feed(PIAPRO_FEED)
+        self.assertEqual([e["id"] for e in items], ["piapro:101", "piapro:103"])  # not KAITO, not くじ
+        first = items[0]
+        self.assertEqual(first["release_month"], "2027-06")
+        self.assertEqual(first["announced"], "2026-11-26")
+        self.assertEqual(first["maker"], "グッドスマイルカンパニー")
+        self.assertEqual(first["image_url"], "https://blog.piapro.net/wp-content/a.jpg")  # emoji skipped
+
+    def test_bsp_skips_plush_and_builds_urls(self):
+        items = NS.parse_bsp_cards(BSP_PAGE, self.TODAY)
+        self.assertEqual(len(items), 1)
+        e = items[0]
+        self.assertEqual(e["id"], "bsp:2784576")
+        self.assertEqual(e["url"], "https://bsp-prize.jp/item/2784576/")
+        self.assertEqual(e["release_month"], "2027-04")
+        self.assertEqual(e["release_text"], "2027年4月27日（木）より順次登場予定")
+        self.assertTrue(e["image_url"].endswith("/500w_500h.jpg"))
+
+    def test_release_parsing(self):
+        self.assertEqual(NS.find_release("価格：1万円 発売時期：2027年11月頃 ご予約"), "2027年11月頃")
+        self.assertEqual(NS.find_release("2028年1月頃発売予定"), "2028年1月頃")
+        self.assertEqual(NS.release_month("2027年02月頃"), "2027-02")
+        self.assertIsNone(NS.release_month(None))
+
+    def test_merge_keeps_first_seen_and_drops_released(self):
+        base = {"source": "bsp", "title": "t", "url": "u", "maker": None, "release_text": None,
+                "image_url": None, "kind": "prize", "matched_figure_id": None}
+        saved = [{**base, "id": "a", "announced": "2026-10-01", "release_month": "2027-03"},
+                 {**base, "id": "old", "announced": "2026-01-01", "release_month": "2026-11"},
+                 {**base, "id": "undated", "announced": "2026-03-01", "release_month": None}]
+        fresh = [{**base, "id": "a", "announced": "2026-12-02", "release_month": "2027-03"},
+                 {**base, "id": "new", "announced": "2026-12-02", "release_month": None}]
+        out = NS.merge(saved, fresh, self.TODAY)
+        self.assertEqual([e["id"] for e in out], ["new", "a"])   # released + stale undated dropped
+        self.assertEqual(out[1]["announced"], "2026-10-01")
 
 
 if __name__ == "__main__":
