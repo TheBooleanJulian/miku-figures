@@ -183,6 +183,7 @@ docker run -p 8080:80 miku-figures
 
 ## Changelog
 
+- **2026-12-02** — New logo (README, favicon, app header): a square upper-body crop of Good Smile Company's product photo of figure GSC92915, via HobbyLink Japan
 - **2026-11-24** — Tidier home page: slim header with a plain-language summary; sources table moved to a collapsed *About this archive* footer; simpler filters (friendlier labels, price presets, long theme/artist lists shortened, breakdown bars removed)
 - **2026-11-20** — Added MyFigureList as a sixth source (figure database; sitemaps + JSON-LD); *Explore* panel, release-calendar view, *Upcoming only* filter and price presets
 - **2026-11-20** — Added Good Smile Company's official catalogue as a fifth source (JPY prices shown as ¥); dropped race-car models, albums, Tamagotchi and more goods
