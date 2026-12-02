@@ -1,6 +1,6 @@
 # Plan: announcements feed (figures before retailers list them)
 
-Date: 2026-12-02 · Status: proposed, not started
+Date: 2026-12-02 · Status: Phase 1 in progress (feature/announcements-feed)
 
 ## Goal
 
@@ -86,8 +86,9 @@ listing. Merging them automatically would add duplicates and wrong rows to the c
 
 ## Open decisions (Julian)
 
-- [ ] Images: show none (link out only, the recommended option), or hotlink the source thumbnail.
-- [ ] Should くじ (lottery prizes) and non-figure goods from the Crypton blog be listed, or figures only?
-- [ ] BSP prize figures have real release dates and IDs. Should they also go into the catalogue as `source="bsp"`
-      rows (no price, since prizes are not sold at retail), or stay in the announcements feed only?
-- [ ] UI placement: inside the Explore panel, or as a separate "Announced" view next to grid/list/calendar.
+Phase 1 went ahead with these defaults (2026-12-02); change any of them in review.
+
+- [x] Images: **shown**, hotlinked from the source (Julian asked to see figure images). Nothing is copied.
+- [x] くじ (lottery) and non-figure goods: **figures only** (blog `フィギュア` category; prize-site plush and goods skipped).
+- [x] Bandai Spirits prize figures: **announcements feed only**, not added to the catalogue.
+- [x] UI placement: a separate **"Announced" view** next to Grid / List / Calendar, plus a "Just announced" item in Explore.
