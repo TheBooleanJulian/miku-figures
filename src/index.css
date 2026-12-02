@@ -79,6 +79,8 @@ select.input { cursor: pointer; }
 .app-head { background: var(--surface); border-bottom: 1px solid var(--line); }
 .app-head__inner { max-width: 1440px; margin: 0 auto; padding: var(--space-3) var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
 .app-head__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.app-head__actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+.app-head__currency { width: auto; }
 .brand { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .brand > div { min-width: 0; }
 .brand__logo { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--line); flex-shrink: 0; }

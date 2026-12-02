@@ -11,6 +11,7 @@ import ninnin_scraper as N
 import gsc_scraper as G
 import mfl_scraper as M
 import news_scraper as NS
+import fx_rates as FX
 
 
 def key(name, scale=None, typ=None):
@@ -514,6 +515,22 @@ class Announcements(unittest.TestCase):
         out = NS.merge(saved, fresh, self.TODAY)
         self.assertEqual([e["id"] for e in out], ["new", "a"])   # released + stale undated dropped
         self.assertEqual(out[1]["announced"], "2026-10-01")
+
+
+class ExchangeRates(unittest.TestCase):
+    ECB = """<?xml version="1.0" encoding="UTF-8"?>
+<gesmes:Envelope xmlns:gesmes="http://www.gesmes.org/xml/2002-08-01" xmlns="http://www.ecb.int/vocabulary/2002-08-01/eurofxref">
+<Cube><Cube time='2026-12-01'><Cube currency='USD' rate='1.0907'/><Cube currency='JPY' rate='174.37'/>
+<Cube currency='SGD' rate='1.4085'/></Cube></Cube></gesmes:Envelope>"""
+
+    def test_parse(self):
+        d = FX.parse_ecb(self.ECB)
+        self.assertEqual(d["date"], "2026-12-01")
+        self.assertEqual(d["rates"], {"EUR": 1.0, "USD": 1.0907, "JPY": 174.37, "SGD": 1.4085})
+
+    def test_missing_vendor_currency_rejected(self):
+        with self.assertRaises(ValueError):
+            FX.parse_ecb(self.ECB.replace("<Cube currency='SGD' rate='1.4085'/>", ""))
 
 
 if __name__ == "__main__":
