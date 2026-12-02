@@ -132,6 +132,12 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python scraper/news_scraper.py
 
+      # ── 4e3. ECB daily exchange rates (public/rates.json) for the currency picker.
+      #         Never blocks the figure update; the saved rates are kept on failure. ──
+      - name: Update exchange rates
+        continue-on-error: true
+        run: python scraper/fx_rates.py
+
       # ── 4f. Guard: classifier unit tests + every saved row must pass them, so a
       #        look-alike name (Mikumo, Mikuma, ...) can't reach main unnoticed. ──
       - name: Verify classifier and catalogue
@@ -141,7 +147,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          git diff --quiet public/figures.json public/meta.json public/news.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json \
+          git diff --quiet public/figures.json public/meta.json public/news.json public/rates.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json \
             && echo "changed=false" >> $GITHUB_OUTPUT \
             || echo "changed=true" >> $GITHUB_OUTPUT
 
@@ -151,7 +157,7 @@ jobs:
         run: |
           git config user.name  "miku-scraper-bot[bot]"
           git config user.email "miku-scraper-bot@users.noreply.github.com"
-          git add public/figures.json public/meta.json public/news.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json
+          git add public/figures.json public/meta.json public/news.json public/rates.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json
           COUNT=$(python -c "import json; d=json.load(open('public/figures.json')); print(len(d))")
           git commit -m "🤖 scraper: update figure database (${COUNT} figures) [$(date -u '+%Y-%m-%d %H:%M UTC')]"
           # A merge to main during the (long) scrape makes the push a non-fast-forward.
