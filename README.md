@@ -189,6 +189,7 @@ docker run -p 8080:80 miku-figures
 
 ## Changelog
 
+- **2026-12-02** — Real icon set from the new logo: `favicon.ico` (16/32/48), `icon-192.png`, `apple-touch-icon.png`, with a `?v=2` cache-bust so browsers drop the old icon
 - **2026-12-02** — Currency picker: every card shows the price (no more scale-or-price), converted at ECB daily rates
 - **2026-12-02** — *Announced* view and `news.json`: upcoming Miku figures from Crypton's official blog and Bandai Spirits' prize site
 - **2026-12-02** — New logo (README, favicon, app header): a square upper-body crop of Good Smile Company's product photo of figure GSC92915, via HobbyLink Japan
