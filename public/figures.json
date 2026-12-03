@@ -52935,6 +52935,43 @@
     "handle": "f-nex-x-poppro-hatsune-miku-2021-chinese-new-year-ver-1-7"
   },
   {
+    "id": "GS1148080",
+    "name": "[Box] Nendoroid Surprise Piapro Characters: Snow Miku Color (6 Pieces)",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": 10800,
+    "price_sgd": null,
+    "price_usd": null,
+    "image_url": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148080/XGQhmZ0qiVfe1ACuWHbxNs7L4kd5Dcj9.jpg",
+    "detail_url": "https://www.goodsmile.com/en/product/1148080",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Snow Miku",
+      "Good Smile Company",
+      "Piapro Characters"
+    ],
+    "description": "",
+    "dimensions": "70mm",
+    "material": "non-scale collectible",
+    "barcode": "4570232596801",
+    "jans": [
+      "4570232596801"
+    ],
+    "mfc_owned_count": null,
+    "series": "Piapro Characters",
+    "category": "Nendoroid Series, Nendoroid Surprise",
+    "item_type": null,
+    "source": "gsc",
+    "handle": "1148080"
+  },
+  {
     "id": "SJ429826024",
     "name": "Vocaloid Hatsune Miku TF-14A Fei-Yen Composite Ver.Ka",
     "manufacturer": "Bandai",
@@ -61040,6 +61077,43 @@
     "item_type": null,
     "source": "gsc",
     "handle": "1137555"
+  },
+  {
+    "id": "GS1139159",
+    "name": "Nendoroid Surprise Piapro Characters: Snow Miku Color",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": 1800,
+    "price_sgd": null,
+    "price_usd": null,
+    "image_url": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139159/wH5DirZnfv9pU7d80TuXGVKNSy4gL1aE.jpg",
+    "detail_url": "https://www.goodsmile.com/en/product/1139159",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Snow Miku",
+      "Good Smile Company",
+      "Piapro Characters"
+    ],
+    "description": "",
+    "dimensions": "70mm",
+    "material": "non-scale collectible",
+    "barcode": "4570232596795",
+    "jans": [
+      "4570232596795"
+    ],
+    "mfc_owned_count": null,
+    "series": "Piapro Characters",
+    "category": "Nendoroid Series, Nendoroid Surprise",
+    "item_type": null,
+    "source": "gsc",
+    "handle": "1139159"
   },
   {
     "id": "GS906",

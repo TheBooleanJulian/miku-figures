@@ -1,12 +1,12 @@
 {
-  "total_figures": 2637,
+  "total_figures": 2639,
   "new_this_run": 0,
   "by_type": {
     "Prize": 997,
     "Other": 478,
     "Scale": 383,
     "Plush / Soft": 378,
-    "Nendoroid": 283,
+    "Nendoroid": 285,
     "Figma": 53,
     "Mini / Petite": 28,
     "Pop Up Parade": 28,
@@ -37,7 +37,7 @@
     "2028": 1
   },
   "by_event": {
-    "Snow Miku": 170,
+    "Snow Miku": 172,
     "Project DIVA": 164,
     "Racing Miku": 155,
     "Anniversary / Birthday": 116,
@@ -72,10 +72,10 @@
     "hlj": 750,
     "ninnin": 383,
     "latendo": 75,
-    "gsc": 38,
+    "gsc": 40,
     "solaris": 571,
     "mfl": 820
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-02T15:41:57.884406+00:00"
+  "last_updated": "2026-12-03T20:14:57.307606+00:00"
 }
