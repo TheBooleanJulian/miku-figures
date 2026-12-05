@@ -1,12 +1,12 @@
 {
-  "total_figures": 2639,
+  "total_figures": 2644,
   "new_this_run": 0,
   "by_type": {
-    "Prize": 997,
+    "Prize": 999,
     "Other": 478,
     "Scale": 383,
-    "Plush / Soft": 378,
-    "Nendoroid": 285,
+    "Plush / Soft": 379,
+    "Nendoroid": 287,
     "Figma": 53,
     "Mini / Petite": 28,
     "Pop Up Parade": 28,
@@ -32,7 +32,7 @@
     "2023": 160,
     "2024": 294,
     "2025": 268,
-    "2026": 258,
+    "2026": 261,
     "2027": 85,
     "2028": 1
   },
@@ -71,11 +71,11 @@
   "by_source": {
     "hlj": 750,
     "ninnin": 383,
-    "latendo": 75,
+    "latendo": 78,
     "gsc": 40,
-    "solaris": 571,
+    "solaris": 573,
     "mfl": 820
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-03T20:14:57.307606+00:00"
+  "last_updated": "2026-12-05T01:45:40.193380+00:00"
 }
