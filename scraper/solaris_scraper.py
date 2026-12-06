@@ -25,6 +25,7 @@ import urllib.request
 from pathlib import Path
 
 import hlj_scraper as h
+import offers as O
 from hlj_scraper import log
 
 BASE = "https://solarisjapan.com"
@@ -168,6 +169,7 @@ def main(page_limit: int) -> int:
     skip = set(json.loads(SKIP_FILE.read_text())) if SKIP_FILE.exists() else set()
     log.info(f"Loaded {len(mine)} Solaris rows, {len(others)} from other sources, {len(skip)} skipped handles.")
 
+    offers = O.load()
     new = skipped = 0
     try:
         handles = collect_handles(page_limit)
@@ -183,6 +185,10 @@ def main(page_limit: int) -> int:
             except (ValueError, KeyError):
                 continue
             if row is None or (row["barcode"] and row["barcode"] in other_codes):
+                if row is not None:              # another source's figure: keep Solaris's price
+                    cur = "SGD" if row["price_sgd"] else "USD"
+                    O.add(offers, row["barcode"],
+                          O.offer("solaris", row["price_sgd"] or row["price_usd"], cur, row["detail_url"]))
                 skip.add(handle)                 # goods, or already carried by another source
                 skipped += 1
                 continue
@@ -194,6 +200,7 @@ def main(page_limit: int) -> int:
         log.warning(f"Rate limited; ending the run early and keeping progress ({e}).")
 
     SKIP_FILE.write_text(json.dumps(sorted(skip)))
+    O.save(offers)
     log.info(f"Done. New: {new} | Skipped (goods/duplicates): {skipped}")
     h.write_outputs(others + list(mine.values()), new, "solaris")
     return 0

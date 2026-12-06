@@ -36,6 +36,7 @@ from pathlib import Path
 
 import hlj_scraper as h
 import latendo_scraper as L
+import offers as O
 from hlj_scraper import log
 
 BASE = "https://www.nin-nin-game.com"
@@ -351,6 +352,7 @@ def main(max_new: int) -> int:
     log.info(f"Loaded {len(mine)} Nin-Nin-Game rows, {len(others_rows)} from other sources, "
              f"{len(skip)} skipped ids.")
 
+    offers = O.load()
     new = skipped = 0
     try:
         load_robots()
@@ -377,12 +379,16 @@ def main(max_new: int) -> int:
                     if i % 25 == 0:
                         log.info(f"[{i}/{min(len(todo), max_new)}] {row['name'][:60]}")
                     continue
+            elif row is not None and row.get("barcode") in others.codes and not is_used(row):
+                O.add(offers, row["barcode"],            # another source's figure: keep our price
+                      O.offer("ninnin", row["price_usd"], "USD", row["detail_url"]))
             skip.add("NG" + pid)                         # goods, or already carried
             skipped += 1
     except Stop as e:
         log.warning(f"Ending the run early and keeping progress ({e}).")
 
     SKIP_FILE.write_text(json.dumps(sorted(skip)))
+    O.save(offers)
     log.info(f"Done. New: {new} | Skipped (goods/duplicates): {skipped} | Nin-Nin-Game rows: {len(mine)}")
     h.write_outputs(others_rows + list(mine.values()), new, "ninnin")
     return 0

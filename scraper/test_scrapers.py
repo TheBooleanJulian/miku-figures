@@ -12,6 +12,8 @@ import gsc_scraper as G
 import mfl_scraper as M
 import news_scraper as NS
 import fx_rates as FX
+import offers as O
+import toycoin_scraper as TC
 
 
 def key(name, scale=None, typ=None):
@@ -49,6 +51,7 @@ class Classifier(unittest.TestCase):
         "Tamagotchi: Piapro Characters - Hatsune Miku (Cyber Miku Ver.)",
         "Hatsune Miku x CuteRody Pullback Cars - Luke Magurine Peach",
         "Mikudayo- Coin Bank",
+        "2026 Nendoroid Miku Calender",                       # ToyCoin's spelling
         "Mask Hook: Racing Miku 2022 Ver. 003",
         # "miku" inside another character's name
         "Shiranagi Mikumo - Tamago Girls Collection - PkW.K1 Kübelwagen Type 82 (Early Model) - 1/24",
@@ -531,6 +534,75 @@ class ExchangeRates(unittest.TestCase):
     def test_missing_vendor_currency_rejected(self):
         with self.assertRaises(ValueError):
             FX.parse_ecb(self.ECB.replace("<Cube currency='SGD' rate='1.4085'/>", ""))
+
+
+def _tc(pid, title, sku="", price="92.00", vendor="Good Smile Company", ptype="Nendoroid",
+        tags=("All Products",), available=True):
+    return {"id": pid, "title": title, "handle": f"h{pid}", "vendor": vendor, "product_type": ptype,
+            "tags": list(tags), "body_html": "<p>Product Size: Height: 10cm</p>", "images": [{"src": "x.jpg"}],
+            "variants": [{"price": price, "sku": sku, "barcode": None, "available": available}]}
+
+
+class ToyCoin(unittest.TestCase):
+    def test_row(self):
+        r = TC.to_row(_tc(1, "Nendoroid Hatsune Miku GLOOMY Ver.", "4570232599277", tags=["_preorder"]))
+        self.assertEqual((r["id"], r["type"], r["price_sgd"], r["barcode"], r["status"], r["source"]),
+                         ("TC1", "Nendoroid", 92.0, "4570232599277", "preorder", "toycoin"))
+        self.assertEqual(TC.to_row(_tc(2, "Hatsune Miku: Land of the Eternal by Good Smile Company",
+                                       ptype="PVC Figure"))["name"], "Hatsune Miku: Land of the Eternal")
+
+    def test_skips_used_goods_and_other_vocaloids(self):
+        for title in ("[PRE-OWNED] Nendoroid Hatsune Miku Happy 16th Birthday Ver.",
+                      "TENITOL Hatsune Miku UWA Huge Fluffy Cute Face Bag [mini]",
+                      "Nendoroid Kagamine Rin"):
+            self.assertIsNone(TC.to_row(_tc(3, title)), title)
+
+    def test_status(self):
+        self.assertEqual(TC.status_of(_tc(4, "x", available=False, tags=["_preorder"])), "sold_out")
+        self.assertEqual(TC.status_of(_tc(4, "x")), "in_stock")
+        self.assertIsNone(TC.status_of({"variants": [{"price": "1"}]}))
+
+    def test_merge_rows_and_offers(self):
+        hlj = {"id": "H1", "source": "hlj", "name": "Nendoroid Hatsune Miku NT", "type": "Nendoroid",
+               "scale": None, "barcode": "4570232590748"}
+        lat = {"id": "LT9", "source": "latendo", "name": "Nendoroid Hatsune Miku: Magical Mirai 2017 Ver.",
+               "type": "Nendoroid", "scale": None, "barcode": None}
+        old = {**TC.to_row(_tc(7, "Nendoroid Hatsune Miku Unshuttered SEKAI Ver.", "4580828666474")), "price_sgd": 70.0}
+        products = [
+            _tc(5, "Nendoroid Hatsune Miku NT", "4570232590748", price="75.00"),          # HLJ's: offer
+            _tc(6, "Nendoroid Hatsune Miku Magical Mirai 2017 Ver.", price="95.00"),      # Latendo's, by name
+            _tc(7, "Nendoroid Hatsune Miku Unshuttered SEKAI Ver.", "4580828666474", price="80.00"),
+            _tc(8, "Nendoroid Hatsune Miku GLOOMY Ver.", "4570232599277"),                # new row
+        ]
+        rows, offers, new = TC.merge([hlj, lat, old], products)
+        self.assertEqual(set(offers), {"4570232590748", "id:LT9"})
+        self.assertEqual(offers["4570232590748"]["price"], 75.0)
+        mine = {f["handle"]: f for f in rows if f["source"] == "toycoin"}
+        self.assertEqual(set(mine), {"h7", "h8"})
+        self.assertEqual(mine["h7"]["price_sgd"], 80.0)              # price refreshed
+        self.assertEqual(new, 1)
+
+    def test_listing_gone_and_taken_over_drops_row(self):
+        row = TC.to_row(_tc(9, "Nendoroid Hatsune Miku GLOOMY Ver.", "4570232599277"))
+        hlj = {"id": "H2", "source": "hlj", "name": row["name"], "type": "Nendoroid", "scale": None,
+               "barcode": "4570232599277"}
+        rows, _, _ = TC.merge([hlj, row], [])
+        self.assertEqual([f["id"] for f in rows], ["H2"])
+        rows, _, _ = TC.merge([row], [])                             # unlisted, but nobody else has it
+        self.assertEqual([f["id"] for f in rows], ["TC9"])
+
+
+class Offers(unittest.TestCase):
+    def test_replace_and_add(self):
+        a = O.offer("toycoin", 75.0, "SGD", "u1", "in_stock")
+        b = O.offer("solaris", 50.0, "USD", "u2")
+        data = O.replace_source({"111": [b], "222": [{**a, "price": 1.0}]}, "toycoin", {"111": a})
+        self.assertEqual(sorted(o["source"] for o in data["111"]), ["solaris", "toycoin"])
+        self.assertNotIn("222", data)                                # ToyCoin dropped it
+        O.add(data, "111", {**b, "price": 45.0})
+        self.assertEqual([o["price"] for o in data["111"] if o["source"] == "solaris"], [45.0])
+        self.assertIsNone(O.offer("x", None, "SGD", "u"))
+        self.assertEqual(O.key_for({"id": "LT1", "barcode": None}), "id:LT1")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ const FIGURES_JSON_URL = "./figures.json";
 const META_JSON_URL    = "./meta.json";
 const NEWS_JSON_URL    = "./news.json";
 const RATES_JSON_URL   = "./rates.json";   // ECB daily rates, units per EUR (fx_rates.py)
+const OFFERS_JSON_URL  = "./offers.json";  // other shops' prices for a figure (scraper/offers.py)
 
 // Currencies in the header picker. Prices are shown in the chosen one, converted
 // from the vendor's currency when needed.
@@ -37,6 +38,7 @@ const VENDORS = [
   { id: "latendo", name: "Latendo",         site: "latendo.com",      url: "https://www.latendo.com/shop",  currency: "SGD", note: "Sitemap + product pages; name duplicates skipped" },
   { id: "ninnin",  name: "Nin-Nin-Game",    site: "nin-nin-game.com", url: "https://www.nin-nin-game.com/en/", currency: "USD", note: "Sitemap + product pages, incl. 2nd hand; JAN duplicates skipped" },
   { id: "gsc",     name: "Good Smile Company", site: "goodsmile.com", url: "https://www.goodsmile.com/en",  currency: "JPY", note: "Official catalogue; JAN duplicates skipped" },
+  { id: "toycoin", name: "ToyCoin",         site: "toycoin.com.sg",   url: "https://toycoin.com.sg",        currency: "SGD", note: "Singapore shop, Vocaloid collection listing; prices on figures other sources have shown under Where to buy" },
   { id: "mfl",     name: "MyFigureList",    site: "myfigurelist.com", url: "https://myfigurelist.com",      currency: "JPY", note: "Figure database, lowest shop price; fills gaps, JAN duplicates skipped" },
 ];
 const vendorOf = id => VENDORS.find(v => v.id === id);
@@ -84,7 +86,7 @@ const DEMO_FIGURES = Array.from({ length: 24 }, (_, i) => {
    HELPERS
 ────────────────────────────────────────────────────────────────────── */
 
-// The vendor's own price: SGD (HLJ, Latendo), else USD (Solaris, Nin-Nin-Game),
+// The vendor's own price: SGD (HLJ, Latendo, ToyCoin), else USD (Solaris, Nin-Nin-Game),
 // else JPY (Good Smile Company, MyFigureList). [amount, currency] or null.
 function vendorPrice(f) {
   if (f.price_sgd) return [f.price_sgd, "SGD"];
@@ -93,9 +95,40 @@ function vendorPrice(f) {
   return null;
 }
 
-// Price in `cur`: the vendor's own figure when it has one in that currency, else
-// the vendor price converted with `rates` (units per EUR).
+// Other shops selling the same figure (offers.json, keyed by JAN or "id:<figure id>")
+// become `f.offers`: the figure's own vendor price first, then theirs. Figures one
+// shop sells are left as they are.
+function attachOffers(figs, offers) {
+  return figs.map(f => {
+    const extra = ((f.barcode && offers[f.barcode]) || offers[`id:${f.id}`] || [])
+      .filter(o => o.source !== f.source && o.price > 0);
+    if (!extra.length) return f;
+    const vp = vendorPrice(f);
+    const own = vp ? [{ source: f.source, price: vp[0], currency: vp[1], url: f.detail_url, status: f.status ?? null }] : [];
+    return { ...f, offers: [...own, ...extra] };
+  });
+}
+
+function offerPrice(o, cur, rates) {
+  if (o.currency === cur) return o.price;
+  if (!rates[o.currency] || !rates[cur]) return null;
+  return o.price / rates[o.currency] * rates[cur];
+}
+
+// Offers someone can still buy from; all of them if every shop is sold out.
+function buyable(offers) {
+  const live = offers.filter(o => o.status !== "sold_out");
+  return live.length ? live : offers;
+}
+
+// Price in `cur`: the lowest offer for a figure several shops sell; else the vendor's
+// own figure when it has one in that currency, else the vendor price converted with
+// `rates` (units per EUR).
 function priceIn(f, cur, rates) {
+  if (f.offers) {
+    const ps = buyable(f.offers).map(o => offerPrice(o, cur, rates)).filter(p => p != null);
+    return ps.length ? Math.min(...ps) : null;
+  }
   const own = { SGD: f.price_sgd, USD: f.price_usd, JPY: f.price_jpy }[cur];
   if (own) return own;
   const vp = vendorPrice(f);
@@ -230,9 +263,10 @@ function FigureCard({ fig, onOpen }) {
         <Thumbnail src={fig.image_url} name={fig.name} />
         <span className="badge badge--sm card__type">{fig.type}</span>
         <span className="mono-sm card__year">{fig.year || "—"}</span>
-        {fig.events?.length > 0 && (
+        {(fig.events?.length > 0 || fig.offers) && (
           <div className="card__events">
-            {fig.events.slice(0, 2).map(ev => <span key={ev}>{ev}</span>)}
+            {(fig.events || []).slice(0, 2).map(ev => <span key={ev}>{ev}</span>)}
+            {fig.offers && <span className="card__shops">{fig.offers.length} shops</span>}
           </div>
         )}
       </div>
@@ -240,7 +274,9 @@ function FigureCard({ fig, onOpen }) {
         <div className="card__name">{fig.name}</div>
         <div className="card__meta">
           <span className="card__maker">{fig.manufacturer || "—"}</span>
-          <span className="mono-sm card__price">{money(fig) || "—"}</span>
+          <span className="mono-sm card__price" title={fig.offers ? `Lowest of ${fig.offers.length} shops` : undefined}>
+            {money(fig) || "—"}
+          </span>
         </div>
       </div>
     </article>
@@ -284,7 +320,9 @@ function FigureRow({ fig, onOpen }) {
       <span className="badge badge--sm">{fig.type}</span>
       <span className="mono-sm row__col row__year">{fig.year || "—"}</span>
       <span className="mono-sm row__col row__scale">{fig.scale || ""}</span>
-      <span className="mono-sm row__col row__price">{money(fig) || "—"}</span>
+      <span className="mono-sm row__col row__price" title={fig.offers ? `Lowest of ${fig.offers.length} shops` : undefined}>
+        {fig.offers ? "from " : ""}{money(fig) || "—"}
+      </span>
     </div>
   );
 }
@@ -303,7 +341,8 @@ function DetailModal({ fig, onClose }) {
   const vp = vendorPrice(fig);
   const converted = vp && vp[1] !== currency &&
     !{ SGD: fig.price_sgd, USD: fig.price_usd, JPY: fig.price_jpy }[currency];
-  const price = money(fig) && (converted ? `≈ ${money(fig)} (vendor: ${fmtMoney(vp[0], vp[1])})` : money(fig));
+  const price = fig.offers ? money(fig) && `from ${money(fig)}`
+    : money(fig) && (converted ? `≈ ${money(fig)} (vendor: ${fmtMoney(vp[0], vp[1])})` : money(fig));
   const specs = [
     { label: "Manufacturer", value: fig.manufacturer },
     { label: "Release date", value: fig.release_date, mono: true },
@@ -343,6 +382,8 @@ function DetailModal({ fig, onClose }) {
             ))}
           </div>
 
+          {fig.offers && <WhereToBuy offers={fig.offers} />}
+
           {fig.events?.length > 0 && (
             <div className="dialog__section">
               <div className="panel__title">Series / event</div>
@@ -370,6 +411,43 @@ function DetailModal({ fig, onClose }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+const STATUS_LABELS = { in_stock: "In stock", preorder: "Pre-order", sold_out: "Sold out" };
+
+// Price comparison for a figure several shops sell: cheapest first, in the chosen currency.
+function WhereToBuy({ offers }) {
+  const { currency, rates } = useContext(MoneyContext);
+  const priced = offers.map(o => ({ ...o, conv: offerPrice(o, currency, rates) }))
+    .sort((a, b) => (a.status === "sold_out") - (b.status === "sold_out") || (a.conv ?? Infinity) - (b.conv ?? Infinity));
+  const best = priced.find(o => o.status !== "sold_out" && o.conv != null);
+  return (
+    <div className="dialog__section">
+      <div className="panel__title">Where to buy</div>
+      <table className="table offers">
+        <tbody>
+          {priced.map(o => (
+            <tr key={o.source} className={o.status === "sold_out" ? "offers__out" : undefined}>
+              <td>
+                {vendorOf(o.source)?.name || o.source}
+                {o === best && <span className="badge badge--sm badge--cyan offers__best">Lowest</span>}
+              </td>
+              <td className="num">
+                {o.conv == null ? "—" : `${o.currency === currency ? "" : "≈ "}${fmtMoney(o.conv, currency)}`}
+                {o.currency !== currency && <span className="offers__orig">{fmtMoney(o.price, o.currency)}</span>}
+              </td>
+              <td className="offers__status">{STATUS_LABELS[o.status] || ""}</td>
+              <td className="num">{o.url && <a href={o.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="offers__note muted">
+        Checked daily; prices exclude shipping.
+        {offers.some(o => o.source === "mfl") && " MyFigureList shows the lowest price its shops list."}
+      </p>
     </div>
   );
 }
@@ -536,16 +614,18 @@ export default function MikuFigureArchive() {
   useEffect(() => {
     async function load() {
       try {
-        const [figRes, metaRes, newsRes, ratesRes] = await Promise.all([
+        const [figRes, metaRes, newsRes, ratesRes, offersRes] = await Promise.all([
           fetch(FIGURES_JSON_URL),
           fetch(META_JSON_URL).catch(() => null),
           fetch(NEWS_JSON_URL).catch(() => null),
           fetch(RATES_JSON_URL).catch(() => null),
+          fetch(OFFERS_JSON_URL).catch(() => null),
         ]);
         const loaded = ratesRes?.ok ? (await ratesRes.json().catch(() => null))?.rates : null;
         if (loaded?.SGD && loaded?.USD && loaded?.JPY) setRates(loaded);
         if (!figRes.ok) throw new Error("figures.json not found");
-        setFigures(await figRes.json());
+        const offers = offersRes?.ok ? (await offersRes.json().catch(() => null)) || {} : {};
+        setFigures(attachOffers(await figRes.json(), offers));
         if (metaRes?.ok) setMeta(await metaRes.json());
         if (newsRes?.ok) setNews((await newsRes.json().catch(() => null))?.items || []);
       } catch {
