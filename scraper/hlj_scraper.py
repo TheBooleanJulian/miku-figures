@@ -178,7 +178,7 @@ MERCH_RE = re.compile(
     r"tapestr|towel|t-shirt|\bt shirt|jersey|key ?chain|\bcase\b|code clip|\bplate\b|"
     r"costume set|\btote\b|sticker|poster|\bmug\b|\bcup\b|\bbags?\b|backpack|hoodie|sweatshirt|"
     r"parka|acrylic|badge|clear file|blanket|pouch|notebook|cushion|umbrella|wallet|"
-    r"smartphone|\bpins?\b|\bsocks?\b|pinback|\bbutton\b|postcard|decorative art|calendar|luggage|mirror|shikishi|ticket|rubber mat|puzzle|card holder|hanging scroll|amulet|otamatone|\[used item|"
+    r"smartphone|\bpins?\b|\bsocks?\b|pinback|\bbutton\b|postcard|decorative art|calend[ae]r|luggage|mirror|shikishi|ticket|rubber mat|puzzle|card holder|hanging scroll|amulet|otamatone|\[used item|"
     r"pillow|eye mask|massage|shawl|\bscarf\b(?!\))|binder|photo frame|\bcharms?\b|"   # "(Scarf)" = a plush variant
     r"\bclear cards?\b|\bcards?\s*(?:&|and)\s*gum|\bcards? collection|trading cards?|playing cards|"
     r"canvas art|art frame|painting|folding fan|desk mat|\bstraps?\b|purse|jacket|carabiner|"
