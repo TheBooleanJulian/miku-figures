@@ -177,7 +177,7 @@ The **Start Scrape** button in the app header opens the *Daily Figure Scrape* wo
 
 ## Deployment
 
-Frontend is deployed to **Cloudflare Workers** at [miku-figures.thebooleanjulian.dev](https://miku-figures.thebooleanjulian.dev) (deploy with `wrangler deploy`; push-to-deploy is not yet configured, so a scrape commit does not redeploy automatically). Vercel is no longer used.
+Frontend is deployed to **Cloudflare Workers** at [miku-figures.thebooleanjulian.dev](https://miku-figures.thebooleanjulian.dev) (Workers Builds runs `npm run build` and `wrangler deploy` on every push to `main`, so merges and the scraper's daily data commits go live automatically; builds of other branches show a failing *Workers Builds* check on PRs, which doesn't affect production). Vercel is no longer used.
 
 A **Dockerfile** is also provided for serving the Vite build via Nginx:
 
