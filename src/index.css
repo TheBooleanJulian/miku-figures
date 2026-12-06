@@ -168,6 +168,7 @@ select.input { cursor: pointer; }
 .card__meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-top: auto; }
 .card__maker { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .card__price { color: var(--cyan-ink); flex-shrink: 0; }
+.card__events .card__shops { margin-left: auto; color: var(--cyan-ink); }
 .card--link { color: inherit; text-decoration: none; }
 .card__img--square { aspect-ratio: 1; }
 .card__name--long { -webkit-line-clamp: 3; }
@@ -202,6 +203,13 @@ select.input { cursor: pointer; }
 .spec__value { color: var(--ink); word-break: break-word; }
 .dialog__section { margin-top: var(--space-4); }
 .dialog__section .panel__title { margin-bottom: var(--space-2); }
+/* Where to buy: price comparison across shops */
+.offers td { vertical-align: middle; }
+.offers__best { margin-left: var(--space-2); }
+.offers__orig { display: block; font-size: 10.5px; color: var(--ink-muted); }
+.offers__status { color: var(--ink-muted); white-space: nowrap; }
+.offers__out td { color: var(--ink-muted); }
+.offers__note { margin-top: var(--space-2); font-size: 12px; }
 .dialog__desc { margin-top: var(--space-4); font: 400 14px/22px var(--font-sans); color: var(--ink-muted); }
 .dialog__link { margin-top: var(--space-5); }
 
