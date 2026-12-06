@@ -1,13 +1,13 @@
 {
-  "total_figures": 2644,
+  "total_figures": 2662,
   "new_this_run": 0,
   "by_type": {
-    "Prize": 999,
-    "Other": 478,
+    "Prize": 1001,
+    "Other": 487,
     "Scale": 383,
-    "Plush / Soft": 379,
-    "Nendoroid": 287,
-    "Figma": 53,
+    "Plush / Soft": 381,
+    "Nendoroid": 291,
+    "Figma": 54,
     "Mini / Petite": 28,
     "Pop Up Parade": 28,
     "Bust": 9
@@ -37,16 +37,16 @@
     "2028": 1
   },
   "by_event": {
-    "Snow Miku": 172,
+    "Snow Miku": 178,
     "Project DIVA": 164,
     "Racing Miku": 155,
-    "Anniversary / Birthday": 116,
+    "Anniversary / Birthday": 118,
     "Cinnamoroll": 96,
     "Sakura Miku": 67,
-    "Magical Mirai": 50,
+    "Magical Mirai": 51,
     "Project SEKAI": 31,
+    "Gundam": 26,
     "Christmas": 26,
-    "Gundam": 25,
     "Symphony": 22,
     "Miku with You": 19,
     "Rody": 17,
@@ -59,9 +59,9 @@
     "Mikudayo": 8,
     "World is Mine": 7,
     "Love is War": 7,
+    "Deep Sea Girl": 5,
     "New Year": 5,
     "Halloween": 5,
-    "Deep Sea Girl": 4,
     "Vampire": 4,
     "Rabbit Hole": 3,
     "Hokusai": 3,
@@ -74,8 +74,9 @@
     "latendo": 78,
     "gsc": 40,
     "solaris": 573,
+    "toycoin": 18,
     "mfl": 820
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-06T00:59:59.311739+00:00"
+  "last_updated": "2026-12-06T16:59:59.949778+00:00"
 }

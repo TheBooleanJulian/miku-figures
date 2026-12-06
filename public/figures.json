@@ -57916,6 +57916,37 @@
     "handle": "2662"
   },
   {
+    "id": "TC9609712632084",
+    "name": "SnowMiku Collection",
+    "manufacturer": "Bandai",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 48.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/snowmiku-collection-by-bandai-4570117920561-toycoin-SUn.webp?v=1794680835",
+    "detail_url": "https://toycoin.com.sg/products/snowmiku-collection",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Bandai"
+    ],
+    "description": "Product Size: Height: 5cm Total 8 items, with 8 variations in this collection. Kindly note that complete sets are first come first serve basis. If it happens that we are not able to fulfil a complete set to you, we will contact you to proceed with refunds. Inserted to the box in certain proportions set by the manufacturer.",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4570117920561",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Character Goods",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "snowmiku-collection"
+  },
+  {
     "id": "SJ2051318939705",
     "name": "Snow Miku: Snow Princess ver. 2019 Figma",
     "manufacturer": "Goodsmile Company",
@@ -61172,6 +61203,71 @@
     "handle": "1137555"
   },
   {
+    "id": "TC10307935207700",
+    "name": "PLAMATEA Hatsune Miku Plastic Model",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 56.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/plamatea-hatsune-miku-plastic-model-by-good-smile-company-4570232589827-toycoin-KSw.webp?v=1794380923",
+    "detail_url": "https://toycoin.com.sg/products/plamatea-hatsune-miku",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 15cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4570232589827",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Model Kit",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "plamatea-hatsune-miku"
+  },
+  {
+    "id": "TC10154937319700",
+    "name": "PLAMATEA Hatsune Miku Happy 16th Birthday Ver. Plastic Model",
+    "manufacturer": "Max Factory",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 76.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/plamatea-hatsune-miku-happy-16th-birthday-ver-plastic-model-by-max-factory-4545784015438-toycoin-mKp.webp?v=1794670215",
+    "detail_url": "https://toycoin.com.sg/products/plamatea-hatsune-miku-happy-16th-birthday-ver",
+    "events": [
+      "Anniversary / Birthday"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Anniversary / Birthday",
+      "Max Factory"
+    ],
+    "description": "Product Size: Height: 16cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4545784015438",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Model Kit",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "plamatea-hatsune-miku-happy-16th-birthday-ver"
+  },
+  {
     "id": "GS1139159",
     "name": "Nendoroid Surprise Piapro Characters: Snow Miku Color",
     "manufacturer": "Good Smile Company",
@@ -61207,6 +61303,40 @@
     "item_type": null,
     "source": "gsc",
     "handle": "1139159"
+  },
+  {
+    "id": "TC10014321901844",
+    "name": "Nendoroid Snow Miku: Strawberry White Kimono Ver.",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 97.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/nendoroid-snow-miku-strawberry-white-kimono-ver-by-good-smile-company-toycoin-uUc.webp?v=1795213625",
+    "detail_url": "https://toycoin.com.sg/products/nendoroid-snow-miku-strawberry-white-kimono-ver",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Snow Miku",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 10cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Nendoroid",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "nendoroid-snow-miku-strawberry-white-kimono-ver"
   },
   {
     "id": "GS906",
@@ -61278,6 +61408,74 @@
     "item_type": null,
     "source": "ninnin",
     "handle": "nendoroid/35376-nendoroid-snow-miku-snow-parade-ver-limited-edition-nendoroid-1250-"
+  },
+  {
+    "id": "TC9010662375700",
+    "name": "Nendoroid Snow Miku: Grand Voyage Ver.",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 91.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/nendoroid-snow-miku-grand-voyage-ver-by-good-smile-company-toycoin-lTV.webp?v=1795560763",
+    "detail_url": "https://toycoin.com.sg/products/nendoroid-snow-miku-grand-voyage-ver",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Snow Miku",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 10cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Nendoroid",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "nendoroid-snow-miku-grand-voyage-ver"
+  },
+  {
+    "id": "TC9011207995668",
+    "name": "Nendoroid Snow Miku Winter Delicacy Ver.",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 103.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/nendoroid-snow-miku-winter-delicacy-ver-by-good-smile-company-4580590172024-toycoin-TO5.webp?v=1794690005",
+    "detail_url": "https://toycoin.com.sg/products/nendoroid-snow-miku-winter-delicacy-ver",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Snow Miku",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 10cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4580590172024",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Nendoroid",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "nendoroid-snow-miku-winter-delicacy-ver"
   },
   {
     "id": "NG36660",
@@ -61423,6 +61621,37 @@
     "item_type": null,
     "source": "gsc",
     "handle": "61495"
+  },
+  {
+    "id": "TC9946333839636",
+    "name": "Nendoroid Piapro Characters: Hatsune Miku SPECIAL BOX",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Nendoroid",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 374.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/nendoroid-piapro-characters-hatsune-miku-special-box-by-good-smile-company-toycoin-YVy.webp?v=1794646278",
+    "detail_url": "https://toycoin.com.sg/products/nendoroid-piapro-characters-hatsune-miku-special-box",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Nendoroid",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 10cm Set of six Nendoroid figures. Exclusive case (assembly required) for storing all six Nendoroids included. Special box also includes each character's Left Hand + Light Stick parts.",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Nendoroid",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "nendoroid-piapro-characters-hatsune-miku-special-box"
   },
   {
     "id": "GS748",
@@ -62458,6 +62687,40 @@
     "handle": "57760"
   },
   {
+    "id": "TC9957147214100",
+    "name": "Ichiban Kuji Snow Miku All Stars",
+    "manufacturer": "Bandai Spirits",
+    "release_date": null,
+    "year": null,
+    "type": "Prize",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 773.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/ichiban-kuji-snow-miku-all-stars-by-bandai-spirits-toycoin-Osl.webp?v=1794645691",
+    "detail_url": "https://toycoin.com.sg/products/ichiban-kuji-snow-miku-all-stars",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Prize",
+      "Snow Miku",
+      "Bandai Spirits"
+    ],
+    "description": "Full Set of 80 Prizes: A Prize: TBA B Prize: TBA C Prize: TBA D Prize: TBA E Prize: TBA F Prize: TBA G Prize: TBA H Prize: TBA I Prize: TBA Last One Prize: TBA Stay tuned for further updates!",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Prize Figure",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "ichiban-kuji-snow-miku-all-stars"
+  },
+  {
     "id": "SJ7284894728235",
     "name": "Hinasaki Miku Nendoroid #2642 (Good Smile Company)",
     "manufacturer": "Good Smile Company as Manufacturer",
@@ -62839,6 +63102,40 @@
     "item_type": null,
     "source": "ninnin",
     "handle": "hatsune-miku/170445-hatsune-miku-delight-fairystyle-17-limited-bonus-pony-canyon-"
+  },
+  {
+    "id": "TC10063266513172",
+    "name": "Hatsune Miku: Deep Sea Girl Ver.",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 76.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/hatsune-miku-deep-sea-girl-ver-by-good-smile-company-4580828668232-toycoin-bAq.webp?v=1794592378",
+    "detail_url": "https://toycoin.com.sg/products/hatsune-miku-deep-sea-girl-ver",
+    "events": [
+      "Deep Sea Girl"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Deep Sea Girl",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 10cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4580828668232",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Nendoroid",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "hatsune-miku-deep-sea-girl-ver"
   },
   {
     "id": "NG234155",
@@ -71100,6 +71397,37 @@
     "handle": "vocaloid-hatsune-miku-nendoroid-1740-magical-mirai-2020-winter-festival-ver-good-smile-company"
   },
   {
+    "id": "TC9827315056916",
+    "name": "Hatsune Miku Natural Fuwa Petit  LL Plushie",
+    "manufacturer": "SEGA",
+    "release_date": null,
+    "year": null,
+    "type": "Plush / Soft",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 35.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/hatsune-miku-natural-fuwa-petit-ll-plush-by-sega-4582733456102-toycoin-7FO.webp?v=1795644296",
+    "detail_url": "https://toycoin.com.sg/products/hatsune-miku-natural-fuwa-petit-ll-plush",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Plush / Soft",
+      "SEGA"
+    ],
+    "description": "Product Size: Height: 30cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4582733456102",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Character Goods",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "hatsune-miku-natural-fuwa-petit-ll-plush"
+  },
+  {
     "id": "SJ10821469320",
     "name": "Hatsune Miku Natsufuku ver.",
     "manufacturer": "Taito",
@@ -73993,6 +74321,37 @@
     "handle": "vocaloid-hatsune-miku-happykuji-happykuji-hatsune-miku-2013-summer-ver-nendoroid-339a-family-mart-2013-ver-swimsuit-ver"
   },
   {
+    "id": "TC10119047938324",
+    "name": "Hatsune Miku Han Gong Qiu Yue Ver.",
+    "manufacturer": "Good Smile Company",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 256.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/hatsune-miku-han-gong-qiu-yue-ver-by-good-smile-company-6979294522465-toycoin-lpO.webp?v=1794665680",
+    "detail_url": "https://toycoin.com.sg/products/hatsune-miku-han-gong-qiu-yue-ver",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Good Smile Company"
+    ],
+    "description": "Product Size: Height: 29.5cm Scale: 1/7 Scale",
+    "dimensions": null,
+    "material": null,
+    "barcode": "6979294522465",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "PVC Figure",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "hatsune-miku-han-gong-qiu-yue-ver"
+  },
+  {
     "id": "SJ886141956",
     "name": "Hatsune Miku GraPhig Tricolor Airline 085",
     "manufacturer": "Cospa",
@@ -74375,6 +74734,37 @@
     "item_type": "Figure",
     "source": "solaris",
     "handle": "project-sekai-colorful-stage-feat-hatsune-miku-hatsune-miku-fuwa-puchi-fuwa-puchi-nuigurumi-imprisoned-marionette-m-sega"
+  },
+  {
+    "id": "TC9827320103188",
+    "name": "Hatsune Miku Fuwa Petit  LL Plushie",
+    "manufacturer": "SEGA",
+    "release_date": null,
+    "year": null,
+    "type": "Plush / Soft",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 35.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/hatsune-miku-fuwa-petit-ll-plush-by-sega-4582733456140-toycoin-Ik3.webp?v=1794673155",
+    "detail_url": "https://toycoin.com.sg/products/hatsune-miku-fuwa-petit-ll-plush",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Plush / Soft",
+      "SEGA"
+    ],
+    "description": "Product Size: Height: 24cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4582733456140",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Character Goods",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "hatsune-miku-fuwa-petit-ll-plush"
   },
   {
     "id": "SJ6775166533675",
@@ -78094,6 +78484,40 @@
     "handle": "vocaloid-hatsune-miku-b-style-1-4-bunny-ver-freeing-shop-exclusive"
   },
   {
+    "id": "TC9021182411028",
+    "name": "Hatsune Miku Assort -Magical Mirai 2021-",
+    "manufacturer": "Bandai",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 103.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/hatsune-miku-assort-magical-mirai-2021-by-bandai-4549660716372-toycoin-omp.webp?v=1794576803",
+    "detail_url": "https://toycoin.com.sg/products/hatsune-miku-assort-magical-mirai-2021",
+    "events": [
+      "Magical Mirai"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Magical Mirai",
+      "Bandai"
+    ],
+    "description": "Total 14 items, with 14 variations in this collection. You are guaranteed all 14 variations. Product Size: Height: 5cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4549660716372",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Gachapon",
+    "status": "in_stock",
+    "source": "toycoin",
+    "handle": "hatsune-miku-assort-magical-mirai-2021"
+  },
+  {
     "id": "SJ15549217275947",
     "name": "Hatsune Miku Artist MasterPiece+ Snow Miku All Stars, 2016 Ver.",
     "manufacturer": "Taito, Vision",
@@ -80937,6 +81361,37 @@
     "handle": "hatsune-miku/15382-hatsune-miku-project-diva-f-honey-whip-standard-ver-rah-real-action-heroes-en"
   },
   {
+    "id": "TC10028950814996",
+    "name": "Hatsune Miku -Japanese Doll-",
+    "manufacturer": "FuRyu",
+    "release_date": null,
+    "year": null,
+    "type": "Prize",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 1983.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/hatsune-miku-japanese-doll-by-furyu-4571623518884-toycoin-D92.webp?v=1794586056",
+    "detail_url": "https://toycoin.com.sg/products/hatsune-miku-japanese-doll",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Prize",
+      "FuRyu"
+    ],
+    "description": "Product Size: Height: 41cm Scale: 1/4 Scale",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4571623518884",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "PVC Figure",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "hatsune-miku-japanese-doll"
+  },
+  {
     "id": "NG34294",
     "name": "Hatsune Miku - Super Premium Figure - Hatsune Miku Christmas 2019 [Sega]",
     "manufacturer": "Sega",
@@ -81855,6 +82310,42 @@
     "handle": "hatsune-miku/13810-geartribe-hatsune-miku-gt-project-2014ver-wonderful-hobby-selection-en"
   },
   {
+    "id": "TC9933404340500",
+    "name": "GUNDAM × MIKU Anniversary Special project. Figure Collection",
+    "manufacturer": "Bandai",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 28.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/gundam-miku-anniversary-special-project-figure-collection-by-bandai-4582769847127000-toycoin-Aut.jpg?v=1778163836",
+    "detail_url": "https://toycoin.com.sg/products/gundam-miku-anniversary-special-project-figure-collection",
+    "events": [
+      "Anniversary / Birthday",
+      "Gundam"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Anniversary / Birthday",
+      "Gundam",
+      "Bandai"
+    ],
+    "description": "Total 4 items, with 4 variations in this collection. Kindly note that complete sets are first come first serve basis. If it happens that we are not able to fulfil a complete set to you, we will contact you to proceed with refunds. Inserted to the box in certain proportions set by the manufacturer.",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Gachapon",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "gundam-miku-anniversary-special-project-figure-collection"
+  },
+  {
     "id": "SJ6912319881259",
     "name": "GT Project Racing Miku 2022 Ver. Big Plush (Good Smile Racing)",
     "manufacturer": "GOOD SMILE Racing",
@@ -81886,6 +82377,37 @@
     "item_type": "Figure",
     "source": "solaris",
     "handle": "hatsune-miku-gt-project-racing-miku-2022-ver-big-plush-good-smile-racing"
+  },
+  {
+    "id": "TC10193619190036",
+    "name": "GRANDE SCALE Frame Music Girl Hatsune Miku Plastic Model",
+    "manufacturer": "Kotobukiya",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 98.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/grande-scale-frame-music-girl-hatsune-miku-plastic-model-by-kotobukiya-4934054084944-toycoin-Y6g.webp?v=1794583570",
+    "detail_url": "https://toycoin.com.sg/products/grande-scale-frame-music-girl-hatsune-miku",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Kotobukiya"
+    ],
+    "description": "Product Size: Height: 25cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4934054084944",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Model Kit",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "grande-scale-frame-music-girl-hatsune-miku"
   },
   {
     "id": "SJ947530432569",
@@ -81946,6 +82468,40 @@
     "item_type": "Figure",
     "source": "solaris",
     "handle": "frame-music-girl-hand-scale-hatsune-miku-plastic-model"
+  },
+  {
+    "id": "TC10176005603604",
+    "name": "Frame Artist Snow Miku",
+    "manufacturer": "Kotobukiya",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 71.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/frame-artist-snow-miku-by-kotobukiya-4934054086993-toycoin-5vE.webp?v=1795300916",
+    "detail_url": "https://toycoin.com.sg/products/frame-artist-snow-miku",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Snow Miku",
+      "Kotobukiya"
+    ],
+    "description": "Product Size: Height: 15.9cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4934054086993",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Action Figure",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "frame-artist-snow-miku"
   },
   {
     "id": "SJ4527983689771",
@@ -82069,6 +82625,40 @@
     "item_type": "Figure",
     "source": "solaris",
     "handle": "vocaloid-figure-rise-labo-hatsune-miku-v4x-bandai-spirits"
+  },
+  {
+    "id": "TC9012015956244",
+    "name": "Figma Snow Miku: Grand Voyage Ver.",
+    "manufacturer": "Max Factory",
+    "release_date": null,
+    "year": null,
+    "type": "Figma",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": 112.0,
+    "price_usd": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/0860/9749/4292/files/figma-snow-miku-grand-voyage-ver-by-max-factory-toycoin-bU8.webp?v=1794688482",
+    "detail_url": "https://toycoin.com.sg/products/figma-snow-miku-grand-voyage-ver",
+    "events": [
+      "Snow Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Figma",
+      "Snow Miku",
+      "Max Factory"
+    ],
+    "description": "Product Size: Height: 13cm",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Action Figure",
+    "status": "sold_out",
+    "source": "toycoin",
+    "handle": "figma-snow-miku-grand-voyage-ver"
   },
   {
     "id": "NG45149",
