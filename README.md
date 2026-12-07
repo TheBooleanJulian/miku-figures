@@ -203,6 +203,7 @@ docker run -p 8080:80 miku-figures
 
 ## Changelog
 
+- **2026-12-07** — Classifier: a MyFigureList-style name whose character section is another Vocaloid (Kagamine Rin / Len, Luka, ...) with Miku only in a lottery or franchise name is no longer counted as Miku (6 rows: Furyu Kuji noodle stoppers, HappyKuji Len, Aku no Monogatari)
 - **2026-12-07** — *Where to buy*: a single blind box priced against a full set is labelled *Single box* and no longer counts as the lowest price
 - **2026-12-07** — Solaris and Nin-Nin-Game prices backfilled for products skipped as duplicates (150 re-checks per source per run, refreshed every 14 days); header stays in view while scrolling, with *Built by TheBooleanJulian*; filters open as a drawer on phones; *Explore* panel removed; *What's new* renamed *Newly added*
 - **2026-12-07** — *Newly added* view: figures added by each daily scrape (`updates.json`, backfilled from git history), linked from the header and at `#new`

@@ -53,6 +53,11 @@ class Classifier(unittest.TestCase):
         "Hatsune Miku x CuteRody Pullback Cars - Luke Magurine Peach",
         "Mikudayo- Coin Bank",
         "2026 Nendoroid Miku Calender",                       # ToyCoin's spelling
+        # MyFigureList names: another Vocaloid's section, Miku only in the lottery/franchise
+        "Piapro Characters - Kagamine Rin - Furyu Kuji - Furyu Kuji Hatsune Miku Citrus Miku (B Prize) - Noodle Stopper Figure",
+        "Piapro Characters - Kagamine Len - Furyu Kuji - Furyu Kuji Hatsune Miku Noodle Stopper Figure (C Prize) - Noodle Stopper Figure",
+        "Vocaloid - Hachune Miku - Kagamine Len - HappyKuji - HappyKuji Hatsune Miku 2013 Summer ver. - Nendoroid (#341) - Family Mart 2013 ver.",
+        "Aku no Monogatari - Hatsune Miku and Future Stars: Project Mirai - Kagamine Rin - Nendoroid (Unofficial) - Aku no Musume",
         "Mask Hook: Racing Miku 2022 Ver. 003",
         # "miku" inside another character's name
         "Shiranagi Mikumo - Tamago Girls Collection - PkW.K1 Kübelwagen Type 82 (Early Model) - 1/24",
@@ -68,6 +73,10 @@ class Classifier(unittest.TestCase):
         "Ura Koi Bunny Girl - Hatsujou Usagi Miku - 1/6",
     ]
     MIKU = [
+        # MyFigureList duos keep their own Miku section
+        "Vocaloid - Hatsune Miku - Yowane Haku - Hatsune Miku and Yowane Haku Change",
+        "Vocaloid - Hatsune Miku - Kagamine Rin - SD, Himitsuna Kankei",
+        "Look Up: Hatsune Miku - Hatsune Miku & MEIKO (Limited + Bonus)",
         # Mikumo is an illustrator's brand on genuine Miku figures: the second "Miku" counts
         "Mikumo #04 Romeo & Cinderella Miku Hatsune",
         "Mikumo Miku Hatsune Imagination Scene Figure #06 Yume Miru Kotori",
