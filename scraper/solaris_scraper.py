@@ -160,6 +160,13 @@ def to_row(p: dict) -> dict | None:
     }
 
 
+def worth_checking(handle: str) -> bool:
+    """A skipped handle that could be a Miku figure. Most skipped handles are other
+    products Solaris's search also returns (Akira, Touhou, ...): not worth a fetch."""
+    words = handle.replace("-", " ")
+    return bool(h.MIKU_RE.search(words)) and not h.MERCH_RE.search(words)
+
+
 def offer_of(row: dict) -> dict | None:
     cur = "SGD" if row["price_sgd"] else "USD"
     return O.offer("solaris", row["price_sgd"] or row["price_usd"], cur, row["detail_url"])
@@ -208,7 +215,7 @@ def main(page_limit: int, max_checks: int = OFFER_CHECKS) -> int:
                 log.info(f"[{i}/{min(len(todo), MAX_NEW)}] {row['name'][:60]}")
 
         # Skipped products: fetch again for their price on other sources' figures
-        due = O.due(checks, sorted(skip))
+        due = O.due(checks, sorted(x for x in skip if worth_checking(x)))
         log.info(f"Re-checking {min(len(due), max_checks)} of {len(due)} skipped products due for a price check.")
         for handle in due[:max_checks]:
             body = fetch(PRODUCT_JSON.format(handle=handle))
