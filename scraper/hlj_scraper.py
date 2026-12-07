@@ -235,6 +235,16 @@ HATSUNE_RE = re.compile(r"hatsune|hastune", re.I)
 # Name signals that an item is the Vocaloid even if HLJ files it under another series
 VOCALOID_NAME_RE = re.compile(
     r"hatsune|hastune|sakura miku|snow miku|yuki miku|racing miku|mikuzukin|miku with you", re.I)
+# MyFigureList-style names, "Series - Character - Line - Name": when a section is exactly
+# another Vocaloid and none is exactly Miku, the product is that character, and Miku is
+# only in a lottery or franchise name ("Piapro Characters - Kagamine Rin - Furyu Kuji -
+# Furyu Kuji Hatsune Miku ... Noodle Stopper Figure"). Duos keep their own Miku section
+# ("Vocaloid - Hatsune Miku - Yowane Haku - ..."). Chibi Hachune Miku doesn't count:
+# she is usually another character's accessory (HappyKuji Kagamine Len, Nendoroid #341).
+SECTION_OTHER_RE = re.compile(
+    r"^(?:kagamine (?:rin|len)|(?:rin|len) kagamine|kagamine rin\s*(?:&|and)\s*len|megurine luka|luka megurine|"
+    r"kaito|meiko|kasane teto|akita neru|yowane haku|gumi)$", re.I)
+SECTION_MIKU_RE = re.compile(r"^(?:hatsune miku|miku hatsune|snow miku|sakura miku|racing miku|yuki miku)$", re.I)
 PLUSH_RE = re.compile(r"plush|mascot|nui|kurumi|chibigurumi|fluffy|fuwa|yurayura|swaying", re.I)
 PRIZE_RE = re.compile(
     r"amp\+?|noodle stopper|wonderland|exceed creative|trio-try-it|luminasta|espresto|"
@@ -255,6 +265,9 @@ def classify(name: str, maker: str | None) -> str | None:
             and len(VOCALOID_NAME_RE.findall(name)) < 2:
         return None
     if not MIKU_RE.search(name) or MERCH_RE.search(name) or OTHER_CHARACTER_RE.search(name.strip()):
+        return None
+    sections = [x.strip() for x in name.split(" - ")]
+    if len(sections) >= 3 and any(SECTION_OTHER_RE.match(x) for x in sections)             and not any(SECTION_MIKU_RE.match(x) for x in sections):
         return None
     core = FRANCHISE_LABEL_RE.sub(" ", PJSK_LABEL_RE.sub(" ", name))
     core = LEADING_LABEL_RE.sub(" ", core)  # "Hatsune Miku - Kaito Mochipiko Plush"
