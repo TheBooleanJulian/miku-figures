@@ -100,14 +100,33 @@ function vendorPrice(f) {
 // Other shops selling the same figure (offers.json, keyed by JAN or "id:<figure id>")
 // become `f.offers`: the figure's own vendor price first, then theirs. Figures one
 // shop sells are left as they are.
-function attachOffers(figs, offers) {
+function attachOffers(figs, offers, rates) {
   return figs.map(f => {
     const extra = ((f.barcode && offers[f.barcode]) || offers[`id:${f.id}`] || [])
       .filter(o => o.source !== f.source && o.price > 0);
     if (!extra.length) return f;
     const vp = vendorPrice(f);
     const own = vp ? [{ source: f.source, price: vp[0], currency: vp[1], url: f.detail_url, status: f.status ?? null }] : [];
-    return { ...f, offers: [...own, ...extra] };
+    const all = [...own, ...extra];
+    return { ...f, offers: BLIND_BOX_RE.test(f.name) ? markSingleBoxes(all, rates) : all };
+  });
+}
+
+// Blind boxes and trading figures are sold both one box at a time and as the whole
+// set, sometimes under the same JAN (Good Smile lists ¥2,200 a box where ToyCoin sells
+// the set of 6). Titles don't say which, so the price does: among such a figure's
+// offers, one under SINGLE_BOX_RATIO of the others' median is marked `single` and left
+// out of the lowest price. Other figures are never marked: a 3x gap there is a deal.
+const BLIND_BOX_RE = /blind ?box|trading|surprise|gacha|capsule|packs?|pieces|figure collection|random/i;
+const SINGLE_BOX_RATIO = 0.4;
+
+function markSingleBoxes(offers, rates) {
+  const sgd = offers.map(o => offerPrice(o, "SGD", rates));
+  return offers.map((o, i) => {
+    const others = sgd.filter((p, j) => j !== i && p != null).sort((a, b) => a - b);
+    if (sgd[i] == null || !others.length) return o;
+    const median = others[Math.floor(others.length / 2)];
+    return sgd[i] < median * SINGLE_BOX_RATIO ? { ...o, single: true } : o;
   });
 }
 
@@ -117,10 +136,13 @@ function offerPrice(o, cur, rates) {
   return o.price / rates[o.currency] * rates[cur];
 }
 
-// Offers someone can still buy from; all of them if every shop is sold out.
+// Offers someone can buy the whole item from: not sold out, not a single blind box.
+// Falls back step by step so a figure always has a price.
 function buyable(offers) {
-  const live = offers.filter(o => o.status !== "sold_out");
-  return live.length ? live : offers;
+  const sets = offers.filter(o => !o.single);
+  const pool = sets.length ? sets : offers;
+  const live = pool.filter(o => o.status !== "sold_out");
+  return live.length ? live : pool;
 }
 
 // Price in `cur`: the lowest offer for a figure several shops sell; else the vendor's
@@ -433,16 +455,18 @@ const STATUS_LABELS = { in_stock: "In stock", preorder: "Pre-order", sold_out: "
 // Price comparison for a figure several shops sell: cheapest first, in the chosen currency.
 function WhereToBuy({ offers }) {
   const { currency, rates } = useContext(MoneyContext);
+  // Whole-item offers first, then single blind boxes; sold out last within each
+  const rank = o => (o.single ? 2 : 0) + (o.status === "sold_out" ? 1 : 0);
   const priced = offers.map(o => ({ ...o, conv: offerPrice(o, currency, rates) }))
-    .sort((a, b) => (a.status === "sold_out") - (b.status === "sold_out") || (a.conv ?? Infinity) - (b.conv ?? Infinity));
-  const best = priced.find(o => o.status !== "sold_out" && o.conv != null);
+    .sort((a, b) => rank(a) - rank(b) || (a.conv ?? Infinity) - (b.conv ?? Infinity));
+  const best = priced.find(o => !o.single && o.status !== "sold_out" && o.conv != null);
   return (
     <div className="dialog__section">
       <div className="panel__title">Where to buy</div>
       <table className="table offers">
         <tbody>
           {priced.map(o => (
-            <tr key={o.source} className={o.status === "sold_out" ? "offers__out" : undefined}>
+            <tr key={o.source} className={o.status === "sold_out" || o.single ? "offers__out" : undefined}>
               <td>
                 {vendorOf(o.source)?.name || o.source}
                 {o === best && <span className="badge badge--sm badge--cyan offers__best">Lowest</span>}
@@ -451,7 +475,7 @@ function WhereToBuy({ offers }) {
                 {o.conv == null ? "—" : `${o.currency === currency ? "" : "≈ "}${fmtMoney(o.conv, currency)}`}
                 {o.currency !== currency && <span className="offers__orig">{fmtMoney(o.price, o.currency)}</span>}
               </td>
-              <td className="offers__status">{STATUS_LABELS[o.status] || ""}</td>
+              <td className="offers__status">{o.single ? "Single box" : STATUS_LABELS[o.status] || ""}</td>
               <td className="num">{o.url && <a href={o.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>}</td>
             </tr>
           ))}
@@ -460,6 +484,7 @@ function WhereToBuy({ offers }) {
       <p className="offers__note muted">
         Checked daily; prices exclude shipping.
         {offers.some(o => o.source === "mfl") && " MyFigureList shows the lowest price its shops list."}
+        {offers.some(o => o.single) && " A single-box price is for one random blind box, not the full set, so it isn't counted as the lowest."}
       </p>
     </div>
   );
@@ -698,7 +723,7 @@ export default function MikuFigureArchive() {
         if (loaded?.SGD && loaded?.USD && loaded?.JPY) setRates(loaded);
         if (!figRes.ok) throw new Error("figures.json not found");
         const offers = offersRes?.ok ? (await offersRes.json().catch(() => null)) || {} : {};
-        setFigures(attachOffers(await figRes.json(), offers));
+        setFigures(attachOffers(await figRes.json(), offers, loaded?.SGD ? loaded : FALLBACK_RATES));
         if (metaRes?.ok) setMeta(await metaRes.json());
         if (newsRes?.ok) setNews((await newsRes.json().catch(() => null))?.items || []);
         if (updatesRes?.ok) {
