@@ -9,6 +9,8 @@ const META_JSON_URL    = "./meta.json";
 const NEWS_JSON_URL    = "./news.json";
 const RATES_JSON_URL   = "./rates.json";   // ECB daily rates, units per EUR (fx_rates.py)
 const OFFERS_JSON_URL  = "./offers.json";  // other shops' prices for a figure (scraper/offers.py)
+const UPDATES_JSON_URL = "./updates.json"; // figures each daily scrape added (scraper/updates.py)
+const UPDATES_HASH     = "#new";           // link straight to the What's new view
 
 // Currencies in the header picker. Prices are shown in the chosen one, converted
 // from the vendor's currency when needed.
@@ -171,6 +173,17 @@ function sortFigures(list, mode, rates) {
 const THIS_MONTH = new Date().toISOString().slice(0, 7);
 const isUpcoming = f => (f.release_date || "") >= THIS_MONTH;
 const PRICE_PRESETS = [50, 100, 200, 500];
+
+// "2026-12-07" -> "Sun, 7 Dec 2026" (scrape dates are Singapore dates)
+function dayLabel(day) {
+  return new Date(`${day}T12:00:00+08:00`).toLocaleDateString("en-SG",
+    { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" });
+}
+
+// The Singapore date of an ISO timestamp, as YYYY-MM-DD
+function sgDate(iso) {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Singapore" });
+}
 
 function monthLabel(ym) {
   if (!ym) return "Release date unknown";
@@ -538,7 +551,7 @@ function Item({ label, count, onClick, sub }) {
   );
 }
 
-function ExplorePanel({ types, themes, upcomingCount, announcedCount, onType, onTheme, onPick, onHide }) {
+function ExplorePanel({ types, themes, upcomingCount, announcedCount, latestNew, onType, onTheme, onPick, onHide }) {
   return (
     <section className="panel explore" aria-labelledby="explore-title">
       <h2 id="explore-title" className="panel__title">
@@ -557,6 +570,9 @@ function ExplorePanel({ types, themes, upcomingCount, announcedCount, onType, on
         <div>
           <div className="label explore__head">Browse</div>
           <ul>
+            {latestNew && (
+              <Item label="Just added" sub={`Latest scrape, ${dayLabel(latestNew.date)}`} count={latestNew.figs.length} onClick={() => onPick("updates")} />
+            )}
             {announcedCount > 0 && (
               <Item label="Just announced" sub="Not at retailers yet" count={announcedCount} onClick={() => onPick("announced")} />
             )}
@@ -568,6 +584,61 @@ function ExplorePanel({ types, themes, upcomingCount, announcedCount, onType, on
         </div>
       </div>
     </section>
+  );
+}
+
+// What's new: the figures each daily scrape added, newest day first. Ids a later run
+// dropped (goods the classifier now rejects) are left out. The latest days start open.
+const UPDATES_OPEN_DAYS = 3;
+const UPDATES_PAGE = 24;
+
+function UpdatesView({ days, onOpen }) {
+  const [shown, setShown] = useState(() =>
+    Object.fromEntries(days.slice(0, UPDATES_OPEN_DAYS).map(d => [d.date, UPDATES_PAGE])));
+  const total = days.reduce((n, d) => n + d.figs.length, 0);
+  const toggle = date => setShown(s => ({ ...s, [date]: s[date] ? 0 : UPDATES_PAGE }));
+  return (
+    <>
+      <div className="resultline">
+        <span>
+          <strong className="mono">{total.toLocaleString()}</strong> figures added over the
+          last <span className="mono">{days.length}</span> scrape days. Filters don't apply here.
+        </span>
+      </div>
+      <div className="calendar">
+        {days.map(d => {
+          const n = shown[d.date] || 0;
+          const bySource = countBy(d.figs, f => f.source);
+          return (
+            <section key={d.date} className="calendar__month" aria-label={dayLabel(d.date)}>
+              <h3 className="calendar__head">
+                <button className="updates__toggle" aria-expanded={n > 0} onClick={() => toggle(d.date)}>
+                  <span aria-hidden="true">{n > 0 ? "−" : "+"}</span>
+                  <span>{dayLabel(d.date)}</span>
+                  <span className="chip__count">{d.figs.length.toLocaleString()}</span>
+                </button>
+                <span className="updates__sources">
+                  {bySource.map(([src, c]) => `${vendorOf(src)?.name || src} ${c}`).join(" · ")}
+                </span>
+              </h3>
+              {n > 0 && (
+                <>
+                  <div className="grid">
+                    {d.figs.slice(0, n).map(fig => <FigureCard key={fig.id} fig={fig} onOpen={onOpen} />)}
+                  </div>
+                  {d.figs.length > n && (
+                    <button className="btn btn--sm updates__more"
+                      onClick={() => setShown(s => ({ ...s, [d.date]: d.figs.length }))}>
+                      Show all {d.figs.length.toLocaleString()}
+                    </button>
+                  )}
+                </>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
@@ -586,6 +657,7 @@ export default function MikuFigureArchive() {
   const [figures, setFigures]     = useState([]);
   const [meta, setMeta]           = useState(null);
   const [news, setNews]           = useState([]);
+  const [updates, setUpdates]     = useState([]);
   const [rates, setRates]         = useState(FALLBACK_RATES);
   const [currency, setCurrencyState] = useState(() => {
     const saved = readPref("currency", DEFAULT_CURRENCY);
@@ -605,7 +677,7 @@ export default function MikuFigureArchive() {
   const [priceMax, setPriceMax]             = useState("");
   const [upcoming, setUpcoming]             = useState(false);
   const [sortBy, setSortBy]                 = useState("date-desc");
-  const [viewMode, setViewMode]             = useState("grid");
+  const [viewMode, setViewMode]             = useState(() => window.location.hash === UPDATES_HASH ? "updates" : "grid");
   const [exploreOpen, setExploreOpen]       = useState(() => readPref("explore", "open") === "open");
   const [selected, setSelected]             = useState(null);
   const [filtersOpen, setFiltersOpen]       = useState(false);   // narrow screens only
@@ -614,12 +686,13 @@ export default function MikuFigureArchive() {
   useEffect(() => {
     async function load() {
       try {
-        const [figRes, metaRes, newsRes, ratesRes, offersRes] = await Promise.all([
+        const [figRes, metaRes, newsRes, ratesRes, offersRes, updatesRes] = await Promise.all([
           fetch(FIGURES_JSON_URL),
           fetch(META_JSON_URL).catch(() => null),
           fetch(NEWS_JSON_URL).catch(() => null),
           fetch(RATES_JSON_URL).catch(() => null),
           fetch(OFFERS_JSON_URL).catch(() => null),
+          fetch(UPDATES_JSON_URL).catch(() => null),
         ]);
         const loaded = ratesRes?.ok ? (await ratesRes.json().catch(() => null))?.rates : null;
         if (loaded?.SGD && loaded?.USD && loaded?.JPY) setRates(loaded);
@@ -628,6 +701,10 @@ export default function MikuFigureArchive() {
         setFigures(attachOffers(await figRes.json(), offers));
         if (metaRes?.ok) setMeta(await metaRes.json());
         if (newsRes?.ok) setNews((await newsRes.json().catch(() => null))?.items || []);
+        if (updatesRes?.ok) {
+          const log = await updatesRes.json().catch(() => null);
+          if (Array.isArray(log)) setUpdates(log);
+        }
       } catch {
         // Fall back to demo data so the UI is always usable
         setFigures(DEMO_FIGURES);
@@ -685,10 +762,36 @@ export default function MikuFigureArchive() {
   const hasFilters = search || typeFilter !== "All" || eventFilters.length || illustratorFilters.length ||
     makerFilter !== "All" || yearFrom > YEAR_MIN || yearTo < YEAR_MAX || priceMax !== "" || upcoming;
 
+  // Update log entries resolved to today's rows. A figure dropped and re-added later is
+  // shown on its latest day only; days whose figures are all gone are dropped.
+  const updateDays = useMemo(() => {
+    const byId = new Map(figures.map(f => [f.id, f]));
+    const seen = new Set();
+    return [...updates].sort((a, b) => b.date.localeCompare(a.date))
+      .map(e => ({ date: e.date, figs: e.added.filter(id => !seen.has(id) && seen.add(id)).map(id => byId.get(id)).filter(Boolean) }))
+      .filter(d => d.figs.length);
+  }, [figures, updates]);
+  // The latest day's additions, when that day is the latest run's (for the header)
+  const latestNew = updateDays[0] && meta?.last_updated && updateDays[0].date === sgDate(meta.last_updated)
+    ? updateDays[0] : null;
+
+  // Keep #new in the address bar while What's new is open, so the view can be linked
+  useEffect(() => {
+    const url = window.location.pathname + window.location.search;
+    if (viewMode === "updates" && window.location.hash !== UPDATES_HASH) history.replaceState(null, "", url + UPDATES_HASH);
+    if (viewMode !== "updates" && window.location.hash === UPDATES_HASH) history.replaceState(null, "", url);
+  }, [viewMode]);
+  useEffect(() => {
+    const onHash = () => window.location.hash === UPDATES_HASH && setViewMode("updates");
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
   const setExplore = useCallback(open => { setExploreOpen(open); writePref("explore", open ? "open" : "hidden"); }, []);
   const explorePick = useCallback(pick => {
     if (pick === "calendar") { setUpcoming(true); setSortBy("date-asc"); setViewMode("calendar"); }
     if (pick === "announced") setViewMode("announced");
+    if (pick === "updates")   setViewMode("updates");
     if (pick === "newest")   setSortBy("date-desc");
     if (pick === "cheapest") setSortBy("price-asc");
     if (pick === "under50")  { setPriceMax("50"); setSortBy("price-asc"); }
@@ -718,7 +821,12 @@ export default function MikuFigureArchive() {
                 <h1 className="brand__title">Miku Figures</h1>
                 <div className="brand__sub">
                   {figures.length.toLocaleString()} Hatsune Miku figures, plushes and prizes
-                  {meta?.last_updated && <> · updated {new Date(meta.last_updated).toLocaleDateString("en-SG", { dateStyle: "medium" })}</>}
+                  {meta?.last_updated && <> · {updateDays.length > 0 ? (
+                    <a className="brand__link" href={UPDATES_HASH} onClick={e => { e.preventDefault(); setViewMode("updates"); }}>
+                      updated {new Date(meta.last_updated).toLocaleDateString("en-SG", { dateStyle: "medium" })}
+                      {latestNew && <>, <strong>{latestNew.figs.length} new</strong></>}
+                    </a>
+                  ) : <>updated {new Date(meta.last_updated).toLocaleDateString("en-SG", { dateStyle: "medium" })}</>}</>}
                 </div>
               </div>
             </div>
@@ -830,14 +938,17 @@ export default function MikuFigureArchive() {
               {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
             <div className="segmented" role="group" aria-label="View">
-              {[["grid", "Grid"], ["list", "List"], ["calendar", "Calendar"], ...(news.length ? [["announced", "Announced"]] : [])]
+              {[["grid", "Grid"], ["list", "List"], ["calendar", "Calendar"], ...(news.length ? [["announced", "Announced"]] : []),
+                ...(updateDays.length ? [["updates", "What's new"]] : [])]
                 .map(([mode, label]) => (
                   <button key={mode} className="btn" aria-pressed={viewMode === mode} onClick={() => setViewMode(mode)}>{label}</button>
                 ))}
             </div>
           </div>
 
-          {viewMode === "announced" ? (
+          {viewMode === "updates" && updateDays.length ? (
+            <UpdatesView days={updateDays} onOpen={setSelected} />
+          ) : viewMode === "announced" ? (
             <>
               <div className="resultline">
                 <span>
@@ -854,6 +965,7 @@ export default function MikuFigureArchive() {
           ) : <>
           {!hasFilters && (exploreOpen ? (
             <ExplorePanel types={exploreTypes} themes={exploreThemes} upcomingCount={upcomingCount} announcedCount={news.length}
+              latestNew={latestNew}
               onType={setTypeFilter} onTheme={toggleEvent} onPick={explorePick} onHide={() => setExplore(false)} />
           ) : (
             <button className="btn btn--sm btn--ghost explore__show" onClick={() => setExplore(true)}>Show explore</button>
