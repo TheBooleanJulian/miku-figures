@@ -14,6 +14,7 @@ import news_scraper as NS
 import fx_rates as FX
 import offers as O
 import toycoin_scraper as TC
+import solaris_scraper as SJ
 import updates as U
 
 
@@ -653,6 +654,13 @@ class UpdateLog(unittest.TestCase):
         log = U.record(log, t("2026-12-06T19:00:00+00:00"), ["C"])
         self.assertEqual([(e["date"], e["added"]) for e in log],
                          [("2026-12-07", ["C"]), ("2026-12-06", ["A", "B"])])
+
+
+class SolarisRecheck(unittest.TestCase):
+    def test_only_miku_handles_worth_a_fetch(self):
+        self.assertTrue(SJ.worth_checking("character-vocal-series-01-hatsune-miku-symphony-2019-ver-1-8-complete-figure"))
+        self.assertFalse(SJ.worth_checking("akira-kaneda-shoutarou-project-bm-1-6-medicom-toy"))
+        self.assertFalse(SJ.worth_checking("hatsune-miku-acrylic-stand-snow-miku"))
 
 
 if __name__ == "__main__":
