@@ -75,6 +75,10 @@ jobs:
           pip install --upgrade pip
           pip install -r scraper/requirements.txt
 
+      # ── 3b. Snapshot the catalogue, so updates.py can list what this run adds ──
+      - name: Snapshot figures.json
+        run: cp public/figures.json "$RUNNER_TEMP/figures_before.json" || true
+
       # ── 4. Run scraper ─────────────────────────────────────────────
       - name: Run HLJ scraper
         env:
@@ -133,6 +137,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python scraper/mfl_scraper.py
 
+      # ── 4e1. Daily update log: figures this run added, by date (public/updates.json).
+      #         Never blocks the figure update. ──
+      - name: Record new figures
+        if: always()
+        continue-on-error: true
+        run: python scraper/updates.py "$RUNNER_TEMP/figures_before.json"
+
       # ── 4e2. Announcements (Crypton blog RSS + Bandai Spirits prize page) into
       #         public/news.json. Never blocks the figure update. ──
       - name: Run announcements scraper
@@ -156,7 +167,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          git diff --quiet public/figures.json public/meta.json public/news.json public/rates.json public/offers.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json \
+          git diff --quiet public/figures.json public/meta.json public/news.json public/rates.json public/offers.json public/updates.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json \
             && echo "changed=false" >> $GITHUB_OUTPUT \
             || echo "changed=true" >> $GITHUB_OUTPUT
 
@@ -166,7 +177,7 @@ jobs:
         run: |
           git config user.name  "miku-scraper-bot[bot]"
           git config user.email "miku-scraper-bot@users.noreply.github.com"
-          git add public/figures.json public/meta.json public/news.json public/rates.json public/offers.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json
+          git add public/figures.json public/meta.json public/news.json public/rates.json public/offers.json public/updates.json scraper/solaris_skip.json scraper/ninnin_skip.json scraper/gsc_skip.json scraper/mfl_skip.json
           COUNT=$(python -c "import json; d=json.load(open('public/figures.json')); print(len(d))")
           git commit -m "🤖 scraper: update figure database (${COUNT} figures) [$(date -u '+%Y-%m-%d %H:%M UTC')]"
           # A merge to main during the (long) scrape makes the push a non-fast-forward.
