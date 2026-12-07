@@ -28,7 +28,6 @@ import urllib.error
 import urllib.request
 
 import hlj_scraper as h
-import latendo_scraper as L
 import offers as O
 from hlj_scraper import log
 from solaris_scraper import NON_FIGURE_RE
@@ -158,26 +157,10 @@ def to_row(p: dict) -> dict | None:
     }
 
 
-class Others:
-    """Other sources' rows, to find the figure a ToyCoin listing duplicates."""
-
-    def __init__(self, rows: list[dict]):
-        self.by_code = {f["barcode"]: f for f in rows if f.get("barcode")}
-        self.keyed = [(L.match_key(f), f) for f in rows]
-
-    def match(self, row: dict) -> dict | None:
-        """Barcodes decide when both sides have one; otherwise fall back to names."""
-        if row.get("barcode") and row["barcode"] in self.by_code:
-            return self.by_code[row["barcode"]]
-        key = L.match_key(row)
-        return next((f for k, f in self.keyed
-                     if not (row.get("barcode") and f.get("barcode")) and L.same_figure(key, k)), None)
-
-
 def merge(saved: list[dict], products: list[dict]) -> tuple[list[dict], dict[str, dict], int]:
     """(all rows, ToyCoin offers keyed for offers.json, new rows) after one full listing."""
     others_rows = [f for f in saved if f.get("source") != "toycoin"]
-    others = Others(others_rows)
+    others = O.Index(others_rows)
     mine = {f["handle"]: f for f in saved if f.get("source") == "toycoin" and f.get("handle")}
     offers: dict[str, dict] = {}
     new = 0

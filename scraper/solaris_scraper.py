@@ -39,6 +39,8 @@ MAX_NEW = 300                    # products fetched per run; the backlog clears 
 DELAY = 3.5                      # seconds between requests
 MAX_429 = 3                      # consecutive rate-limit hits before ending the run
 SKIP_FILE = Path(__file__).parent / "solaris_skip.json"   # handles known to be goods/duplicates
+CHECKS_FILE = Path(__file__).parent / "solaris_offer_checks.json"  # re-check log of skipped handles (offers.py)
+OFFER_CHECKS = 150               # skipped products re-fetched per run for their price (backfill, then refresh)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; miku-figures-archive; "
@@ -158,7 +160,12 @@ def to_row(p: dict) -> dict | None:
     }
 
 
-def main(page_limit: int) -> int:
+def offer_of(row: dict) -> dict | None:
+    cur = "SGD" if row["price_sgd"] else "USD"
+    return O.offer("solaris", row["price_sgd"] or row["price_usd"], cur, row["detail_url"])
+
+
+def main(page_limit: int, max_checks: int = OFFER_CHECKS) -> int:
     saved = json.loads(h.FIGURES_FILE.read_text(encoding="utf-8")) if h.FIGURES_FILE.exists() else []
     mine = {f["handle"]: f for f in saved if f.get("source") == "solaris" and f.get("handle")}
     for f in mine.values():                       # re-clean rows saved by an older version
@@ -170,7 +177,9 @@ def main(page_limit: int) -> int:
     log.info(f"Loaded {len(mine)} Solaris rows, {len(others)} from other sources, {len(skip)} skipped handles.")
 
     offers = O.load()
-    new = skipped = 0
+    checks = O.load_checks(CHECKS_FILE)
+    index = O.Index(others)
+    new = skipped = checked = 0
     try:
         handles = collect_handles(page_limit)
         todo = [x for x in handles if x not in mine and x not in skip]
@@ -185,10 +194,11 @@ def main(page_limit: int) -> int:
             except (ValueError, KeyError):
                 continue
             if row is None or (row["barcode"] and row["barcode"] in other_codes):
-                if row is not None:              # another source's figure: keep Solaris's price
-                    cur = "SGD" if row["price_sgd"] else "USD"
-                    O.add(offers, row["barcode"],
-                          O.offer("solaris", row["price_sgd"] or row["price_usd"], cur, row["detail_url"]))
+                if row is None:
+                    O.record_check(checks, offers, "solaris", handle, "goods")
+                else:                            # another source's figure: keep Solaris's price
+                    match = index.match(row)
+                    O.record_check(checks, offers, "solaris", handle, "new", match, offer_of(row) if match else None)
                 skip.add(handle)                 # goods, or already carried by another source
                 skipped += 1
                 continue
@@ -196,12 +206,33 @@ def main(page_limit: int) -> int:
             new += 1
             if i % 25 == 0:
                 log.info(f"[{i}/{min(len(todo), MAX_NEW)}] {row['name'][:60]}")
+
+        # Skipped products: fetch again for their price on other sources' figures
+        due = O.due(checks, sorted(skip))
+        log.info(f"Re-checking {min(len(due), max_checks)} of {len(due)} skipped products due for a price check.")
+        for handle in due[:max_checks]:
+            body = fetch(PRODUCT_JSON.format(handle=handle))
+            time.sleep(DELAY)
+            try:
+                row = to_row(json.loads(body)["product"]) if body else None
+            except (ValueError, KeyError):
+                body = None
+            if body is None:
+                O.record_check(checks, offers, "solaris", handle, "error")
+            elif row is None:
+                O.record_check(checks, offers, "solaris", handle, "goods")
+            else:
+                match = index.match(row)
+                O.record_check(checks, offers, "solaris", handle, "new", match, offer_of(row) if match else None)
+            checked += 1
     except RateLimited as e:
         log.warning(f"Rate limited; ending the run early and keeping progress ({e}).")
 
     SKIP_FILE.write_text(json.dumps(sorted(skip)))
+    O.save_checks(CHECKS_FILE, checks)
     O.save(offers)
-    log.info(f"Done. New: {new} | Skipped (goods/duplicates): {skipped}")
+    log.info(f"Done. New: {new} | Skipped (goods/duplicates): {skipped} | Price checks: {checked} | "
+             f"Solaris offers: {sum(o['source'] == 'solaris' for v in offers.values() for o in v)}")
     h.write_outputs(others + list(mine.values()), new, "solaris")
     return 0
 
@@ -209,4 +240,6 @@ def main(page_limit: int) -> int:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Solaris Japan -> Hatsune Miku Figure Scraper")
     ap.add_argument("--limit", type=int, default=MAX_PAGES, help="Max search pages per query (testing)")
-    sys.exit(main(ap.parse_args().limit))
+    ap.add_argument("--offer-checks", type=int, default=OFFER_CHECKS, help="Skipped products to re-check for prices")
+    args = ap.parse_args()
+    sys.exit(main(args.limit, args.offer_checks))

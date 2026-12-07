@@ -606,6 +606,24 @@ class Offers(unittest.TestCase):
         self.assertEqual(O.key_for({"id": "LT1", "barcode": None}), "id:LT1")
 
 
+    def test_due_order_and_refresh(self):
+        from datetime import date
+        today = date(2026, 12, 20)
+        checks = {"a": ["2026-12-01", "offer", "111"],    # stale offer: refresh
+                  "b": ["2026-12-15", "offer", "222"],    # fresh offer: wait
+                  "c": ["2026-11-01", "goods", None],     # goods: final
+                  "d": ["2026-11-20", "error", None],     # error: retry, older than "a"
+                  "e": ["2026-11-01", "used", None]}      # second-hand: final
+        self.assertEqual(O.due(checks, ["a", "b", "c", "d", "e", "x", "y"], today), ["x", "y", "d", "a"])
+
+    def test_record_check_moves_and_drops_offers(self):
+        data, checks = {}, {}
+        fig = {"id": "H1", "barcode": "111"}
+        O.record_check(checks, data, "solaris", "h", "new", fig, O.offer("solaris", 50.0, "USD", "u"))
+        self.assertEqual((checks["h"][1:], [o["price"] for o in data["111"]]), (["offer", "111"], [50.0]))
+        O.record_check(checks, data, "solaris", "h", "goods")     # no longer a duplicate: offer goes
+        self.assertEqual((checks["h"][1:], data), (["goods", None], {}))
+
 class UpdateLog(unittest.TestCase):
     from datetime import datetime as _dt, timezone as _tz
 
