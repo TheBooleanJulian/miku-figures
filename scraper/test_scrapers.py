@@ -14,6 +14,7 @@ import news_scraper as NS
 import fx_rates as FX
 import offers as O
 import toycoin_scraper as TC
+import updates as U
 
 
 def key(name, scale=None, typ=None):
@@ -603,6 +604,28 @@ class Offers(unittest.TestCase):
         self.assertEqual([o["price"] for o in data["111"] if o["source"] == "solaris"], [45.0])
         self.assertIsNone(O.offer("x", None, "SGD", "u"))
         self.assertEqual(O.key_for({"id": "LT1", "barcode": None}), "id:LT1")
+
+
+class UpdateLog(unittest.TestCase):
+    from datetime import datetime as _dt, timezone as _tz
+
+    def test_added_ignores_figures_changing_hands(self):
+        before = [{"id": "TC1", "name": "Nendoroid Hatsune Miku NT", "barcode": "4570232590748"},
+                  {"id": "LT1", "name": "Snow Miku Plush", "barcode": None}]
+        after = [{"id": "H1", "name": "Nendoroid Hatsune Miku NT (HLJ)", "barcode": "4570232590748"},  # same JAN
+                 {"id": "NG1", "name": "snow miku  plush", "barcode": None},                          # same name
+                 {"id": "LT1", "name": "Snow Miku Plush", "barcode": None},
+                 {"id": "TC2", "name": "Nendoroid Hatsune Miku GLOOMY Ver.", "barcode": "4570232599277"}]
+        self.assertEqual(U.added(before, after), ["TC2"])
+
+    def test_record_merges_same_sgt_day_newest_first(self):
+        t = lambda s: self._dt.fromisoformat(s)
+        log = U.record([], t("2026-12-05T19:00:00+00:00"), ["A"])          # 03:00 SGT on 6 Dec
+        log = U.record(log, t("2026-12-06T10:00:00+00:00"), ["A", "B"])    # 18:00 SGT, same day
+        log = U.record(log, t("2026-12-06T19:00:00+00:00"), [])            # nothing new: no entry
+        log = U.record(log, t("2026-12-06T19:00:00+00:00"), ["C"])
+        self.assertEqual([(e["date"], e["added"]) for e in log],
+                         [("2026-12-07", ["C"]), ("2026-12-06", ["A", "B"])])
 
 
 if __name__ == "__main__":
