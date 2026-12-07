@@ -122,7 +122,7 @@
  "4537807070852": [
   {
    "source": "toycoin",
-   "price": 503.0,
+   "price": 504.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-goldfish-ver",
    "status": "sold_out",
@@ -136,6 +136,16 @@
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/revoltech-hatsune-miku-fit-boxing-ver",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4543112949707": [
+  {
+   "source": "ninnin",
+   "price": 75.74,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/15175-vocaloid-series-miku-hatsune-x-rody-chogokin-en.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -169,6 +179,54 @@
    "checked": "2026-12-07"
   }
  ],
+ "4545784042113": [
+  {
+   "source": "ninnin",
+   "price": 293.61,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/16673-vocaloid-series-hatsune-miku-miku-hatsune-mebae-ver-max-factory-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784042168": [
+  {
+   "source": "ninnin",
+   "price": 181.2,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/17739-hatsune-miku-project-diva-f-2nd-hatsune-miku-orange-blossom-ver-max-factory-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 163.74,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/hatsune-miku-project-diva-f-2nd-hatsune-miku-1-7-orange-blossom-ver-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784042380": [
+  {
+   "source": "solaris",
+   "price": 202.32,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-2016-team-ukyo-ver-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784042656": [
+  {
+   "source": "solaris",
+   "price": 206.25,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/hatsune-miku-project-diva-2nd-hatsune-miku-1-7-vintage-dress-ver-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4545784042861": [
   {
    "source": "toycoin",
@@ -192,7 +250,7 @@
  "4545784043387": [
   {
    "source": "toycoin",
-   "price": 325.0,
+   "price": 326.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/racing-miku-2010-ver-art-by-kentaro-yabuki",
    "status": "sold_out",
@@ -229,6 +287,14 @@
  ],
  "4545784044421": [
   {
+   "source": "solaris",
+   "price": 234.11,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-miku-2021-private-ver-2027-re-release-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 271.0,
    "currency": "SGD",
@@ -243,6 +309,14 @@
    "price": 65.05,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/figma/11606-racing-miku-2013-ev-mirai-ver-figma-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 77.95,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-figma-233-ev-mirai-ver-racing-2013-max-factory",
    "status": null,
    "checked": "2026-12-07"
   }
@@ -265,9 +339,25 @@
    "url": "https://www.nin-nin-game.com/en/vocaloid/14237-vocaloid-series-racing-miku-2014-ev-mirai-ver-figma-250-en.html",
    "status": null,
    "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 76.64,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-figma-250-ev-mirai-ver-racing-2014-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
   }
  ],
  "4545784064009": [
+  {
+   "source": "ninnin",
+   "price": 77.82,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/figma/17142-character-vocal-series-01-snow-miku-snow-owl-ver-figma-ex-030-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 86.0,
@@ -277,12 +367,80 @@
    "checked": "2026-12-07"
   }
  ],
+ "4545784064436": [
+  {
+   "source": "ninnin",
+   "price": 120.78,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/figma/19363-racing-miku-2015-teamukyo-support-ver-figma-307-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 108.98,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-307-racing-2015-team-ukyo-cheer-ver-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784065082": [
+  {
+   "source": "solaris",
+   "price": 218.81,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-365-racing-2016-teamukyo-support-ver-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784065334": [
+  {
+   "source": "solaris",
+   "price": 132.61,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-103-racing-2018-ver-good-smile-racing-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4545784065730": [
   {
    "source": "ninnin",
    "price": 78.15,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/figma-used/150062-character-vocal-series-01-hatsune-miku-snow-miku-snow-princess-ver-limited-edition-figma-ex-054-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784066034": [
+  {
+   "source": "solaris",
+   "price": 103.66,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-119",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784066720": [
+  {
+   "source": "solaris",
+   "price": 93.49,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-130-racing-2020-ver-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4545784067574": [
+  {
+   "source": "solaris",
+   "price": 100.39,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-138-racing-2021-ver-good-smile-racing",
    "status": null,
    "checked": "2026-12-07"
   }
@@ -309,11 +467,39 @@
  ],
  "4545784069868": [
   {
+   "source": "ninnin",
+   "price": 47.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/figma/167043-figma-hatsune-miku-hatsune-miku-net-max-factory-good-smile-racing-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 97.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/figma-hatsune-miku-nt",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4550621089411": [
+  {
+   "source": "ninnin",
+   "price": 16.55,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/159526-hatsune-miku-rubber-mascot-movic-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4550621279157": [
+  {
+   "source": "ninnin",
+   "price": 24.84,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/195735-hatsune-miku-daruma-plush-reissue-movic-.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -327,12 +513,80 @@
    "checked": "2026-12-07"
   }
  ],
+ "4560392857652": [
+  {
+   "source": "ninnin",
+   "price": 59.06,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/18780-racing-miku-2016-ver-nendoroid-636-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4560392857669": [
+  {
+   "source": "ninnin",
+   "price": 151.74,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/figma/19586-racing-miku-2016-ver-figma-sp-078-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4560392859113": [
+  {
+   "source": "solaris",
+   "price": 86.46,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-8-racing-2010-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4560392859120": [
+  {
+   "source": "solaris",
+   "price": 95.52,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-1-8-racing-2011-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4560392859137": [
+  {
+   "source": "solaris",
+   "price": 106.91,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-1-8-racing-2012-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4560392859151": [
   {
    "source": "ninnin",
    "price": 235.56,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/vocaloid/12566-vocaloidseries-racing-miku-2014-good-smile-racing-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 212.64,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-1-8-racing-2014-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4560392859519": [
+  {
+   "source": "solaris",
+   "price": 63.56,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-nendoroid-petit-racing-2012-good-smile-company",
    "status": null,
    "checked": "2026-12-07"
   }
@@ -357,10 +611,20 @@
    "checked": "2026-12-07"
   }
  ],
+ "4562369651072": [
+  {
+   "source": "solaris",
+   "price": 223.35,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-2018-challenging-to-the-top-aquamarine-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4570001511066": [
   {
    "source": "toycoin",
-   "price": 497.0,
+   "price": 498.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-my-dear-bunny-ver",
    "status": "sold_out",
@@ -453,6 +717,14 @@
  ],
  "4570157184640": [
   {
+   "source": "ninnin",
+   "price": 296.2,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/177662-hatsune-miku-digital-stars-2023-ver-17-hobby-stock-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 351.0,
    "currency": "SGD",
@@ -462,6 +734,14 @@
   }
  ],
  "4570157188600": [
+  {
+   "source": "ninnin",
+   "price": 161.06,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/185375-hatsune-miku-expo-10th-anniversary-ver-17-hobby-stock-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 248.0,
@@ -484,7 +764,7 @@
  "4570210120912": [
   {
    "source": "toycoin",
-   "price": 325.0,
+   "price": 326.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-magical-mirai-2026-ver",
    "status": "sold_out",
@@ -623,6 +903,14 @@
  ],
  "4570232588738": [
   {
+   "source": "solaris",
+   "price": 216.65,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-15th-rhapsody-2010-2025-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 217.0,
    "currency": "SGD",
@@ -692,6 +980,14 @@
   }
  ],
  "4570232592698": [
+  {
+   "source": "solaris",
+   "price": 53.66,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-pop-up-parade-racing-2023-ver-2027-re-release-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 56.0,
@@ -813,6 +1109,14 @@
  ],
  "4570232599277": [
   {
+   "source": "solaris",
+   "price": 58.83,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/gloomy-bear-vocaloid-gloomy-hatsune-miku-gloomy-meets-hatsune-miku-nendoroid-3207-gloomy-ver-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 80.0,
    "currency": "SGD",
@@ -823,11 +1127,29 @@
  ],
  "4570232599284": [
   {
+   "source": "solaris",
+   "price": 73.31,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/gloomy-bear-vocaloid-gloomy-hatsune-miku-gloomy-meets-hatsune-miku-pop-up-parade-gloomy-ver-sp-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 93.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/pop-up-parade-sp-hatsune-miku-gloomy-ver",
    "status": "preorder",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571245294364": [
+  {
+   "source": "solaris",
+   "price": 86.35,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-vocaloid-hatsune-miku-1-7-racing-2012-dragon-toy-freeing",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -851,12 +1173,50 @@
    "checked": "2026-12-07"
   }
  ],
+ "4571245297754": [
+  {
+   "source": "solaris",
+   "price": 210.07,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-8-racing-2016-thailand-ver",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571245298768": [
+  {
+   "source": "solaris",
+   "price": 186.24,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-racing-2017-thailand-ver-freeing",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4571368442277": [
   {
    "source": "ninnin",
    "price": 159.3,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/hatsune-miku/13196-vocaloid-series-hatsune-miku-tell-your-world-ver-good-smile-company-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571368442659": [
+  {
+   "source": "ninnin",
+   "price": 192.17,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/vocaloid/17304-vocaloid-series-racing-miku-2015-ver-good-smile-company-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 171.32,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-8-racing-2015-ver-good-smile-company",
    "status": null,
    "checked": "2026-12-07"
   }
@@ -907,6 +1267,196 @@
    "checked": "2026-12-07"
   }
  ],
+ "4571368446374": [
+  {
+   "source": "ninnin",
+   "price": 167.9,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/17648-vocaloid-series-miku-hatsune-renewal-8-pack-box-nendoroid-petite-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571614669359": [
+  {
+   "source": "ninnin",
+   "price": 375.19,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/197365-hatsune-miku-creator-s-collection-figure-hatsune-miku-expo-rosuuri-ver-reissue-dmm-factory-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617072118": [
+  {
+   "source": "ninnin",
+   "price": 22.84,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/168629-yura-yura-head-hatsune-miku-nt-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074174": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182247-hatsune-miku-x-cinnamoroll-fuwa-kororin-m-size-vol3-hatsune-miku-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074181": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182248-hatsune-miku-x-cinnamoroll-fuwa-kororin-m-size-vol3-cinnamoroll-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074198": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182249-hatsune-miku-x-cinnamoroll-fuwa-kororin-m-size-vol3-hatsune-miku-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074204": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182250-hatsune-miku-x-cinnamoroll-fuwa-kororin-m-size-vol3-cinnamoroll-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074235": [
+  {
+   "source": "ninnin",
+   "price": 25.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182253-hatsune-miku-x-cinnamoroll-fuwa-kororin-big-vol3-hatsune-miku-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074242": [
+  {
+   "source": "ninnin",
+   "price": 25.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182254-hatsune-miku-x-cinnamoroll-fuwa-kororin-big-vol3-cinnamoroll-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074259": [
+  {
+   "source": "ninnin",
+   "price": 25.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182255-hatsune-miku-x-cinnamoroll-fuwa-kororin-big-vol3-hatsune-miku-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074266": [
+  {
+   "source": "ninnin",
+   "price": 28.91,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182256-hatsune-miku-x-cinnamoroll-fuwa-kororin-big-vol3-cinnamoroll-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074297": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182259-hatsune-miku-x-cinnamoroll-potekoro-mascot-m-size-vol3-hatsune-miku-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074303": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182260-hatsune-miku-x-cinnamoroll-potekoro-mascot-m-size-vol3-cinnamoroll-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074310": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182261-hatsune-miku-x-cinnamoroll-potekoro-mascot-m-size-vol3-hatsune-miku-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074327": [
+  {
+   "source": "ninnin",
+   "price": 11.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182262-hatsune-miku-x-cinnamoroll-potekoro-mascot-m-size-vol3-cinnamoroll-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074358": [
+  {
+   "source": "ninnin",
+   "price": 28.91,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182265-hatsune-miku-x-cinnamoroll-potekoro-mascot-big-vol3-hatsune-miku-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074365": [
+  {
+   "source": "ninnin",
+   "price": 28.91,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182266-hatsune-miku-x-cinnamoroll-potekoro-mascot-big-vol3-cinnamoroll-lolita-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074372": [
+  {
+   "source": "ninnin",
+   "price": 28.91,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182267-hatsune-miku-x-cinnamoroll-potekoro-mascot-big-vol3-hatsune-miku-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571617074389": [
+  {
+   "source": "ninnin",
+   "price": 28.91,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182268-hatsune-miku-x-cinnamoroll-potekoro-mascot-big-vol3-cinnamoroll-good-night-max-limited-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4571623518211": [
   {
    "source": "toycoin",
@@ -917,7 +1467,85 @@
    "checked": "2026-12-07"
   }
  ],
+ "4571623518532": [
+  {
+   "source": "ninnin",
+   "price": 47.96,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/194852-hatsune-miku-mochipiko-super-big-plush-hatsune-miku-japan-live-tour-2025-blooming-furyu-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571653532614": [
+  {
+   "source": "ninnin",
+   "price": 9.64,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/153670-hatsune-miku-plush-mascot-karasu-tengu-ayakashi-stage-ver-twincre-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571653532621": [
+  {
+   "source": "ninnin",
+   "price": 9.64,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/153672-hatsune-miku-plush-mascot-tama-usagi-ayakashi-stage-ver-twincre-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571653532638": [
+  {
+   "source": "ninnin",
+   "price": 9.64,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/153673-hatsune-miku-plush-mascot-nine-tails-ayakashi-stage-ver-twincre-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571653532645": [
+  {
+   "source": "ninnin",
+   "price": 9.64,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/153674-hatsune-miku-plush-mascot-mouse-ayakashi-stage-ver-twincre-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571653532652": [
+  {
+   "source": "ninnin",
+   "price": 9.64,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/153675-hatsune-miku-plush-mascot-kamaitachi-ayakashi-stage-ver-twincre-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571653532669": [
+  {
+   "source": "ninnin",
+   "price": 9.64,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/153676-hatsune-miku-plush-mascot-mermaid-ayakashi-stage-ver-twincre-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4571697180369": [
+  {
+   "source": "ninnin",
+   "price": 151.48,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/168670-harmonia-humming-hatsune-miku-sakura-miku-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 314.0,
@@ -928,6 +1556,14 @@
   }
  ],
  "4571697180376": [
+  {
+   "source": "ninnin",
+   "price": 52.76,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/168675-hatsune-miku-plush-toy-100th-adventure-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 65.0,
@@ -949,6 +1585,14 @@
  ],
  "4571697180536": [
   {
+   "source": "ninnin",
+   "price": 57.37,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/195061-nendoroid-2738-hatsune-miku-magical-mirai-2024-ver-limited-edition-reissue-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 82.0,
    "currency": "SGD",
@@ -958,6 +1602,14 @@
   }
  ],
  "4571697181274": [
+  {
+   "source": "ninnin",
+   "price": 14.93,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/172697-artist-collaboration-hatsune-miku-x-face-figure-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 35.0,
@@ -999,6 +1651,14 @@
  ],
  "4571697182141": [
   {
+   "source": "ninnin",
+   "price": 51.86,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/pop-up-parade/176974-pop-up-parade-smile-value-2025-hatsune-miku-sakura-miku-cherry-blossom-viewing-ver-limited-bonus-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 74.0,
    "currency": "SGD",
@@ -1019,6 +1679,14 @@
  ],
  "4571697182608": [
   {
+   "source": "ninnin",
+   "price": 51.92,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/180982-nendoroid-2768-hatsune-miku-ambush-from-ten-sides-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 86.0,
    "currency": "SGD",
@@ -1029,6 +1697,14 @@
  ],
  "4571697183780": [
   {
+   "source": "ninnin",
+   "price": 63.6,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/179975-nendoroid-2780-hatsune-miku-gt-project-racing-miku-2025-good-smile-racing-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 102.0,
    "currency": "SGD",
@@ -1037,7 +1713,35 @@
    "checked": "2026-12-07"
   }
  ],
+ "4571697184091": [
+  {
+   "source": "ninnin",
+   "price": 30.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/good-smile-company/192776-hatsune-miku-kuripan-plush-decomiku-lightness-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4571697184107": [
+  {
+   "source": "ninnin",
+   "price": 122.4,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/good-smile-company/192775-hatsune-miku-kuripan-plush-decomiku-darkness-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4571697184336": [
+  {
+   "source": "ninnin",
+   "price": 34.59,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/pop-up-parade/187424-pop-up-parade-hatsune-miku-sour-style-chinese-new-year-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 69.0,
@@ -1058,6 +1762,14 @@
   }
  ],
  "4571697186095": [
+  {
+   "source": "ninnin",
+   "price": 217.81,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/180981-character-vocal-series-01-hatsune-miku-shooting-star-a-la-mode-ver-17-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 377.0,
@@ -1089,6 +1801,14 @@
  ],
  "4571697188655": [
   {
+   "source": "ninnin",
+   "price": 57.18,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/194585-nendoroid-2839-hatsune-miku-30-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 69.0,
    "currency": "SGD",
@@ -1098,6 +1818,14 @@
   }
  ],
  "4571697188686": [
+  {
+   "source": "solaris",
+   "price": 53.48,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/gekijouban-project-sekai-kowareta-sekai-to-utaenai-miku-hatsune-miku-nendoroid-2848-shuttered-sekai-ver-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 78.0,
@@ -1119,11 +1847,39 @@
  ],
  "4571697189768": [
   {
+   "source": "ninnin",
+   "price": 178.62,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/188963-character-vocal-series-01-hatsune-miku-shooting-star-a-la-mode-ver-17-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 260.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-world-is-mine-2024-ver",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4573253500024": [
+  {
+   "source": "ninnin",
+   "price": 217.48,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/15380-hatsune-miku-project-diva-f-honey-whip-deluxe-ver-rah-real-action-heroes-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4573451870103": [
+  {
+   "source": "ninnin",
+   "price": 155.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/vocaloid/17178-character-vocal-series-01-miku-hanairokoromo-version-stronger-en.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -1197,6 +1953,86 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580416900454": [
+  {
+   "source": "ninnin",
+   "price": 52.96,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/15804-character-vocal-series-01-hatsune-miku-snow-mikudayo-nendoroid-549-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416900713": [
+  {
+   "source": "ninnin",
+   "price": 56.66,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/17152-character-vocal-series-01-snow-miku-snow-owl-ver-nendoroid-570-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416901239": [
+  {
+   "source": "ninnin",
+   "price": 42.44,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/17866-sega-feat-hatsune-hatsune-miku-breathe-with-you-nendoroid-co-de-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416901246": [
+  {
+   "source": "ninnin",
+   "price": 203.01,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/18119-sega-feat-hatsune-miku-project-raspberryism-nendoroid-co-de-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416901284": [
+  {
+   "source": "ninnin",
+   "price": 45.82,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/17714-sega-feat-hatsune-hatsune-miku-ha2ne-miku-nendoroid-co-de-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416901383": [
+  {
+   "source": "ninnin",
+   "price": 354.29,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/19312-character-vocal-series-01-hatsune-miku-limited-edition-nendoroid-jumbo-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416901536": [
+  {
+   "source": "ninnin",
+   "price": 62.37,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/18605-sega-feat-hatsune-miku-project-hatsune-miku-sweet-pumpkin-nendoroid-co-de-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416901765": [
+  {
+   "source": "ninnin",
+   "price": 112.86,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/19588-character-vocal-series-01-hatsune-miku-lion-dance-ver-nendoroid-654-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580416905541": [
   {
    "source": "toycoin",
@@ -1207,6 +2043,26 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580416927598": [
+  {
+   "source": "solaris",
+   "price": 74.93,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-pop-up-parade-racing-2023-ver-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416927932": [
+  {
+   "source": "ninnin",
+   "price": 60.94,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161258-character-vocal-series-01-hatsune-miku-plush-expo-2023-vr-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580416927949": [
   {
    "source": "toycoin",
@@ -1214,6 +2070,16 @@
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/plush-hatsune-miku-miku-expo-10th-anniversary-ver",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416927956": [
+  {
+   "source": "ninnin",
+   "price": 44.65,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/158756-hatsune-miku-plush-toy-digital-stars-2023-ver-good-smile-company-.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -1228,6 +2094,14 @@
   }
  ],
  "4580416927970": [
+  {
+   "source": "ninnin",
+   "price": 66.65,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/152973-hatsune-miku-plushie-home-coordination-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 74.0,
@@ -1291,6 +2165,36 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580416929738": [
+  {
+   "source": "ninnin",
+   "price": 19.41,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/158808-character-vocal-series-01-hatsune-miku-fluffy-series-puppet-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416940337": [
+  {
+   "source": "solaris",
+   "price": 141.61,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-racing-2017-ver-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416940788": [
+  {
+   "source": "solaris",
+   "price": 152.7,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-1-tony-haregi-ver-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580416940818": [
   {
    "source": "toycoin",
@@ -1298,6 +2202,26 @@
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-chokabuki-kuruwa-kotoba-awase-kagami-ver",
    "status": "in_stock",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416941259": [
+  {
+   "source": "solaris",
+   "price": 40.04,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-pop-up-parade-racing-2010-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416941310": [
+  {
+   "source": "solaris",
+   "price": 107.02,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-8-racing-2019-ver-feat-annindoufu-good-smile-company-good-smile-racing",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -1326,6 +2250,16 @@
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/supercell-feat-hatsune-miku-world-is-mine-brown-frame",
    "status": "in_stock",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580416943109": [
+  {
+   "source": "solaris",
+   "price": 161.69,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-2019-thailand-ver-good-smile-company",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -1392,7 +2326,7 @@
  "4580416947923": [
   {
    "source": "toycoin",
-   "price": 288.0,
+   "price": 289.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-symphony-2022-ver",
    "status": "sold_out",
@@ -1429,6 +2363,14 @@
  ],
  "4580416948906": [
   {
+   "source": "ninnin",
+   "price": 210.21,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/162936-hatsune-miku-meihua-sannong-ver-17-limited-bonus-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 222.0,
    "currency": "SGD",
@@ -1453,6 +2395,14 @@
    "price": 179.39,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/hatsune-miku/115923-good-smile-racing-hatsune-miku-17-racing-2023-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 247.69,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-2023-ver-good-smile-company",
    "status": null,
    "checked": "2026-12-07"
   },
@@ -1493,6 +2443,14 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "solaris",
+   "price": 189.25,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-2021-vacation-style-ver-wonderful-works",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 233.0,
    "currency": "SGD",
@@ -1522,6 +2480,14 @@
   }
  ],
  "4580590129634": [
+  {
+   "source": "solaris",
+   "price": 117.66,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-149-racing-2022-ver-good-smile-racing-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 117.0,
@@ -1632,9 +2598,9 @@
  "4580590177635": [
   {
    "source": "ninnin",
-   "price": 97.7,
+   "price": 94.04,
    "currency": "USD",
-   "url": "https://www.nin-nin-game.com/en/nendoroid/108840-nendoroid-2306-hatsune-miku-x-cinnamoroll-collaboration-ver-limited-bonus-good-smile-company-.html",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/164546-nendoroid-2306-hatsune-miku-x-cinnamoroll-collaboration-ver-limited-bonus-good-smile-company-.html",
    "status": null,
    "checked": "2026-12-07"
   }
@@ -1655,6 +2621,14 @@
    "price": 193.19,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/figma/108647-figma-sp161-good-smile-racing-hatsune-miku-gt-project-racing-miku-2023-ver-good-smile-racing-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 166.17,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-161-racing-2023-ver-good-smile-racing-max-factory",
    "status": null,
    "checked": "2026-12-07"
   },
@@ -1757,6 +2731,14 @@
    "price": 527.7,
    "currency": "USD",
    "url": "https://www.nin-nin-game.com/en/hatsune-miku/125596-good-smile-racing-hatsune-miku-16-racing-miku-2023-15th-anniversary-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 289.04,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-6-2023-15th-anniversary-ver-good-smile-racing",
    "status": null,
    "checked": "2026-12-07"
   },
@@ -1935,6 +2917,82 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580590195950": [
+  {
+   "source": "ninnin",
+   "price": 18.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161259-hatsune-miku-gt-project-15th-anniversary-mini-plush-toy-2018-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 34.09,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-15th-anniversary-racing-2018-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580590195967": [
+  {
+   "source": "ninnin",
+   "price": 18.42,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161260-hatsune-miku-gt-project-15th-anniversary-mini-plush-toy-2019-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 35.98,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-15th-anniversary-racing-2019-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580590195974": [
+  {
+   "source": "ninnin",
+   "price": 10.71,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161261-hatsune-miku-gt-project-15th-anniversary-mini-plush-toy-2020-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580590195981": [
+  {
+   "source": "ninnin",
+   "price": 30.18,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/166547-hatsune-miku-gt-project-15th-anniversary-mini-plush-toy-2021-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580590195998": [
+  {
+   "source": "ninnin",
+   "price": 32.71,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/166548-hatsune-miku-gt-project-15th-anniversary-mini-plush-toy-2022-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580590196018": [
+  {
+   "source": "ninnin",
+   "price": 27.65,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/166549-hatsune-miku-gt-project-15th-anniversary-mini-plush-toy-2023-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580590196049": [
   {
    "source": "ninnin",
@@ -1946,7 +3004,7 @@
   },
   {
    "source": "toycoin",
-   "price": 288.0,
+   "price": 289.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-feat-yoneyama-mai",
    "status": "sold_out",
@@ -2027,6 +3085,14 @@
  ],
  "4580590201149": [
   {
+   "source": "ninnin",
+   "price": 193.4,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/152295-vocaloid-hatsune-miku-17-symphony-2023-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 300.0,
    "currency": "SGD",
@@ -2083,7 +3149,25 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580590204065": [
+  {
+   "source": "ninnin",
+   "price": 30.7,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/154268-hatsune-miku-miku-plushie-miku-with-you-2024-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580590204133": [
+  {
+   "source": "ninnin",
+   "price": 1372.18,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/155583-hatsune-miku-beauty-looking-back-miku-ver-17-japanese-doll-kyugetsu-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 1204.0,
@@ -2095,6 +3179,14 @@
  ],
  "4580590204966": [
   {
+   "source": "ninnin",
+   "price": 97.41,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/pop-up-parade/158434-pop-up-parade-vocaloid-hatsune-miku-vampire-ver-l-size-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 86.0,
    "currency": "SGD",
@@ -2105,6 +3197,22 @@
  ],
  "4580590205314": [
   {
+   "source": "ninnin",
+   "price": 73.66,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/figma/158922-figma-sp171-hatsune-miku-racing-miku-2024-ver-good-smile-racing-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 69.68,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-171-racing-2024-ver-good-smile-racing-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 125.0,
    "currency": "SGD",
@@ -2113,7 +3221,33 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580590207097": [
+  {
+   "source": "ninnin",
+   "price": 104.37,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/162191-hatsune-miku-large-plush-toy-racing-miku-2024-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 136.97,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-racing-2024-ver-big-plush-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580590207172": [
+  {
+   "source": "ninnin",
+   "price": 98.26,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/pop-up-parade/161758-pop-up-parade-vocaloid-hatsune-miku-psi-ver-l-size-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 86.0,
@@ -2123,7 +3257,33 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580590207547": [
+  {
+   "source": "ninnin",
+   "price": 414.71,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/162377-hatsune-miku-gt-project-racing-miku-2024-17-good-smile-racing-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
+   "source": "solaris",
+   "price": 288.96,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-2024-ver-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580590208773": [
+  {
+   "source": "ninnin",
+   "price": 12.33,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/176230-nendoroid-plus-vocaloid-hatsune-miku-rubber-mascot-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 25.0,
@@ -2659,6 +3819,14 @@
  ],
  "4580736407145": [
   {
+   "source": "ninnin",
+   "price": 50.17,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/furyu/168610-tenitol-hatsune-miku-galaxy-live-ver-furyu-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 99.0,
    "currency": "SGD",
@@ -2668,6 +3836,14 @@
   }
  ],
  "4580736407275": [
+  {
+   "source": "ninnin",
+   "price": 97.61,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161361-tenitol-hatsune-miku-gt-project-racing-miku-2024-tropical-ver-furyu-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 95.0,
@@ -2698,6 +3874,14 @@
   }
  ],
  "4580736407510": [
+  {
+   "source": "ninnin",
+   "price": 120.58,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/furyu/176808-tenitol-hatsune-miku-dream-princess-lavender-ver-furyu-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 76.0,
@@ -2738,7 +3922,7 @@
  "4580736409453": [
   {
    "source": "toycoin",
-   "price": 325.0,
+   "price": 326.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-techno-magic-ver",
    "status": "sold_out",
@@ -2748,7 +3932,7 @@
  "4580769940176": [
   {
    "source": "toycoin",
-   "price": 619.0,
+   "price": 620.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-rage-project-sekai-2020-ver",
    "status": "sold_out",
@@ -2873,15 +4057,41 @@
  ],
  "4580787174133": [
   {
+   "source": "ninnin",
+   "price": 154.74,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/190739-character-vocal-series-01-hatsune-miku-crystal-dress-ver-17-shibuya-scramble-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
-   "price": 325.0,
+   "price": 326.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-crystal-dress-ver",
    "status": "sold_out",
    "checked": "2026-12-07"
   }
  ],
+ "4580790548662": [
+  {
+   "source": "ninnin",
+   "price": 66.78,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/196672-hatsune-miku-x-cinnamoroll-plush-mascot-collection-6-packs-box-anicraft-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580828660564": [
+  {
+   "source": "ninnin",
+   "price": 304.97,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/190693-character-vocal-series-01-hatsune-miku-15th-anniversary-ver-reissue-17-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 357.0,
@@ -2911,6 +4121,36 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580828660946": [
+  {
+   "source": "ninnin",
+   "price": 15.97,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/191068-artist-collaboration-figure-hatsune-miku-x-takahashi-maho-masayume-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580828660953": [
+  {
+   "source": "ninnin",
+   "price": 26.15,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/191067-artist-collaboration-figure-hatsune-miku-x-takahashi-maho-miku-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580828660960": [
+  {
+   "source": "ninnin",
+   "price": 19.47,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/191066-artist-collaboration-figure-hatsune-miku-x-takahashi-maho-miku-chan-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580828661288": [
   {
    "source": "toycoin",
@@ -2931,7 +4171,25 @@
    "checked": "2026-12-07"
   }
  ],
+ "4580828662629": [
+  {
+   "source": "ninnin",
+   "price": 50.43,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/197364-hatsune-miku-plush-toy-racing-miku-2025-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4580828662797": [
+  {
+   "source": "ninnin",
+   "price": 50.43,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/194586-nendoroid-2839-hatsune-miku-30-basic-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 33.0,
@@ -2943,11 +4201,29 @@
  ],
  "4580828663305": [
   {
+   "source": "ninnin",
+   "price": 69.51,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/196537-nendoroid-hatsune-miku-because-you-re-here-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 80.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/nendoroid-hatsune-miku-because-youre-here-ver",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4580828663763": [
+  {
+   "source": "ninnin",
+   "price": 34.33,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/197363-artist-collaboration-plushie-hatsune-miku-x-maho-takahashi-good-smile-company-.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -3003,6 +4279,14 @@
  ],
  "4580828665330": [
   {
+   "source": "solaris",
+   "price": 66.71,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-figma-sp-174-racing-2025-ver-good-smile-racing-max-factory",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 123.0,
    "currency": "SGD",
@@ -3032,6 +4316,14 @@
   }
  ],
  "4580828666474": [
+  {
+   "source": "solaris",
+   "price": 46.59,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/gekijouban-project-sekai-kowareta-sekai-to-utaenai-miku-hatsune-miku-nendoroid-2904-unshuttered-sekai-ver-good-smile-company",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 69.0,
@@ -3102,6 +4394,14 @@
   }
  ],
  "4580828673199": [
+  {
+   "source": "solaris",
+   "price": 280.59,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-1-7-racing-2025-ver-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 253.0,
@@ -3211,6 +4511,14 @@
  ],
  "4580828675889": [
   {
+   "source": "solaris",
+   "price": 42.48,
+   "currency": "USD",
+   "url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-gt-project-2026-racing-miku-2026-ver-good-smile-racing",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 39.0,
    "currency": "SGD",
@@ -3292,7 +4600,7 @@
  "4580854220718": [
   {
    "source": "toycoin",
-   "price": 282.0,
+   "price": 283.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-rosuuri-ver",
    "status": "sold_out",
@@ -3311,6 +4619,14 @@
  ],
  "4582534347999": [
   {
+   "source": "ninnin",
+   "price": 174.91,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/shibuya-scramble/162646-shibuya-scramble-figure-project-sekai-colorful-stage-hatsune-miku-17-project-sekai-championship-2022-autumn-estream-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 276.0,
    "currency": "SGD",
@@ -3322,7 +4638,7 @@
  "4582655073937": [
   {
    "source": "toycoin",
-   "price": 294.0,
+   "price": 295.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-16th-anniversary-bust",
    "status": "in_stock",
@@ -3350,7 +4666,7 @@
   },
   {
    "source": "toycoin",
-   "price": 288.0,
+   "price": 289.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-mid-autumn-festival",
    "status": "sold_out",
@@ -3358,6 +4674,14 @@
   }
  ],
  "4582655078321": [
+  {
+   "source": "ninnin",
+   "price": 142.78,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/152332-fnex-piapro-characters-hatsune-miku-17-wa-bunny-ver-furyu-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 222.0,
@@ -3384,6 +4708,26 @@
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-water-lily-ver",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582655078802": [
+  {
+   "source": "ninnin",
+   "price": 141.35,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/199174-fnex-hatsune-miku-illustration-by-natsuki-amashiro-furyu-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582698669081": [
+  {
+   "source": "ninnin",
+   "price": 25.12,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/156787-playcharm-plush-mascot-hatsune-miku-bandai-namco-nui-.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -3447,6 +4791,14 @@
  ],
  "4582733437590": [
   {
+   "source": "ninnin",
+   "price": 45.63,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161704-hatsune-miku-fluffy-plush-toy-ll-miku-with-you-2024-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 88.0,
    "currency": "SGD",
@@ -3457,6 +4809,14 @@
  ],
  "4582733437613": [
   {
+   "source": "ninnin",
+   "price": 45.63,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/152484-hatsune-miku-fluffy-plush-toy-marshmallow-hot-cocoa-ll-size-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 108.0,
    "currency": "SGD",
@@ -3466,6 +4826,14 @@
   }
  ],
  "4582733437637": [
+  {
+   "source": "ninnin",
+   "price": 64.84,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161708-hatsune-miku-fluffy-plush-toy-ll-miku-with-you-2024-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 88.0,
@@ -3482,6 +4850,26 @@
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-horse-2026-fuwa-petit-plush-ll",
    "status": "sold_out",
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582733437781": [
+  {
+   "source": "ninnin",
+   "price": 129.74,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/161706-hatsune-miku-fluffy-plush-toy-huge-jumbo-snow-miku-2025-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582733437897": [
+  {
+   "source": "ninnin",
+   "price": 113.51,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/185575-s-fire-hatsune-miku-marshmallow-hot-cocoa-ver-limited-edition-17-sega-.html",
+   "status": null,
    "checked": "2026-12-07"
   }
  ],
@@ -3513,7 +4901,45 @@
    "checked": "2026-12-07"
   }
  ],
+ "4582733445786": [
+  {
+   "source": "ninnin",
+   "price": 19.99,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/all-figures-by-maker/193306-s-fire-hatsune-miku-fuwa-puchi-sd-figure-sakura-miku-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582733447742": [
+  {
+   "source": "ninnin",
+   "price": 48.55,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/169688-hatsune-miku-x-oshare-majo-love-berry-fluffy-plush-toy-lovely-strawberry-ll-size-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582733447759": [
+  {
+   "source": "ninnin",
+   "price": 48.06,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/169706-hatsune-miku-x-oshare-majo-love-berry-fluffy-plush-toy-kirari-purple-ll-size-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4582733451466": [
+  {
+   "source": "ninnin",
+   "price": 114.16,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/177138-hatsune-miku-fluffy-plush-toy-sakura-miku-jumbo-size-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 168.0,
@@ -3523,7 +4949,35 @@
    "checked": "2026-12-07"
   }
  ],
+ "4582733455976": [
+  {
+   "source": "ninnin",
+   "price": 10.17,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/185216-hatsune-miku-fuwa-puchi-plush-mascot-hatsune-miku-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4582733457574": [
+  {
+   "source": "ninnin",
+   "price": 202.29,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/190953-hatsune-miku-fuwa-puchi-plush-hatsune-miki-magical-mirai-2025-ver-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4582733459479": [
+  {
+   "source": "ninnin",
+   "price": 45.63,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/187798-hatsune-miku-fuwa-puchi-plush-hatsune-miki-panda-bun-ver-sega-fave-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 99.0,
@@ -3586,7 +5040,7 @@
  "4589584957611": [
   {
    "source": "toycoin",
-   "price": 374.0,
+   "price": 375.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-miku-with-you-2021-ver",
    "status": "sold_out",
@@ -3606,7 +5060,7 @@
  "4589584958687": [
   {
    "source": "toycoin",
-   "price": 374.0,
+   "price": 375.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-summer-fireworks-ver",
    "status": "sold_out",
@@ -3745,6 +5199,14 @@
  ],
  "4595643112433": [
   {
+   "source": "ninnin",
+   "price": 256.29,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/158624-hatsune-miku-snow-miku-sky-town-10th-anniversary-ver-17-design-coco-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 327.0,
    "currency": "SGD",
@@ -3755,6 +5217,14 @@
  ],
  "4595643112563": [
   {
+   "source": "ninnin",
+   "price": 184.9,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/184980-hatsune-miku-jiangshi-miku-illustration-by-honda-roalo-17-design-coco-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 284.0,
    "currency": "SGD",
@@ -3764,6 +5234,14 @@
   }
  ],
  "4595643112716": [
+  {
+   "source": "ninnin",
+   "price": 259.54,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/190772-character-vocal-series-01-hatsune-miku-magical-mirai-2025-ver-17-design-coco-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 344.0,
@@ -3811,6 +5289,26 @@
    "checked": "2026-12-07"
   }
  ],
+ "4970381699208": [
+  {
+   "source": "ninnin",
+   "price": 41.99,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/hatsune-miku/182977-hatsune-miku-manjuu-nigi-nigi-plush-mascot-collection-8-packs-box-ensky-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
+ "4988601322652": [
+  {
+   "source": "ninnin",
+   "price": 243.83,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/vocaloid/15740-vocaloid-series-miku-hatsune-tetsuya-nomura-ver-variant-play-arts-en.html",
+   "status": null,
+   "checked": "2026-12-07"
+  }
+ ],
  "4988611223093": [
   {
    "source": "toycoin",
@@ -3824,7 +5322,7 @@
  "4988611223918": [
   {
    "source": "toycoin",
-   "price": 460.0,
+   "price": 461.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-birthday-2022-polaris-ver",
    "status": "sold_out",
@@ -3844,7 +5342,7 @@
  "4988611326008": [
   {
    "source": "toycoin",
-   "price": 479.0,
+   "price": 480.0,
    "currency": "SGD",
    "url": "https://toycoin.com.sg/products/hatsune-miku-x-naoki-saito-my-figure-making-the-painter-ver",
    "status": "sold_out",
@@ -3863,6 +5361,14 @@
  ],
  "id:LT346916": [
   {
+   "source": "ninnin",
+   "price": 56.4,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/174302-nendoroid-hatsune-miku-black-maneki-miku-ver-limited-edition-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
+  {
    "source": "toycoin",
    "price": 82.0,
    "currency": "SGD",
@@ -3872,6 +5378,14 @@
   }
  ],
  "id:LT380424": [
+  {
+   "source": "ninnin",
+   "price": 38.94,
+   "currency": "USD",
+   "url": "https://www.nin-nin-game.com/en/nendoroid/188733-nendoroid-2811-hatsune-miku-miku-with-you-2024-ver-good-smile-company-.html",
+   "status": null,
+   "checked": "2026-12-07"
+  },
   {
    "source": "toycoin",
    "price": 86.0,
