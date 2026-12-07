@@ -46,6 +46,8 @@ MAX_NEW = 300                    # product pages fetched per run; the backlog cl
 DELAY = 3.0                      # seconds between requests
 MAX_FAILURES = 8                 # consecutive failures before ending the run
 SKIP_FILE = Path(__file__).parent / "ninnin_skip.json"    # product ids known to be goods/duplicates
+CHECKS_FILE = Path(__file__).parent / "ninnin_offer_checks.json"  # re-check log of skipped ids (offers.py)
+OFFER_CHECKS = 150               # skipped products re-fetched per run for their price (backfill, then refresh)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; miku-figures-archive; "
@@ -334,7 +336,7 @@ def own_match(row: dict, mine: dict[str, dict]) -> str | None:
 # MAIN
 # ──────────────────────────────────────────────
 
-def main(max_new: int) -> int:
+def main(max_new: int, max_checks: int = OFFER_CHECKS) -> int:
     saved = json.loads(h.FIGURES_FILE.read_text(encoding="utf-8")) if h.FIGURES_FILE.exists() else []
     others_rows = [f for f in saved if f.get("source") != "ninnin"]
     others = Others(others_rows)
@@ -353,7 +355,21 @@ def main(max_new: int) -> int:
              f"{len(skip)} skipped ids.")
 
     offers = O.load()
-    new = skipped = 0
+    checks = O.load_checks(CHECKS_FILE)
+    index = O.Index(others_rows)
+
+    def judge_skipped(pid: str, row: dict | None) -> None:
+        """Record a skipped product; another source's figure keeps our (new-condition) price."""
+        if row is None:
+            O.record_check(checks, offers, "ninnin", "NG" + pid, "goods")
+        elif is_used(row):
+            O.record_check(checks, offers, "ninnin", "NG" + pid, "used")
+        else:
+            match = index.match(row)
+            O.record_check(checks, offers, "ninnin", "NG" + pid, "new", match,
+                           O.offer("ninnin", row["price_usd"], "USD", row["detail_url"]) if match else None)
+
+    new = skipped = checked = 0
     try:
         load_robots()
         products = sitemap_products()
@@ -379,17 +395,31 @@ def main(max_new: int) -> int:
                     if i % 25 == 0:
                         log.info(f"[{i}/{min(len(todo), max_new)}] {row['name'][:60]}")
                     continue
-            elif row is not None and row.get("barcode") in others.codes and not is_used(row):
-                O.add(offers, row["barcode"],            # another source's figure: keep our price
-                      O.offer("ninnin", row["price_usd"], "USD", row["detail_url"]))
+            judge_skipped(pid, row)
             skip.add("NG" + pid)                         # goods, or already carried
             skipped += 1
+
+        # Skipped products: fetch again for their price on other sources' figures
+        by_id = {"NG" + pid: (cat, pid, slug) for cat, pid, slug in products}
+        due = O.due(checks, sorted(i for i in skip if i in by_id))
+        log.info(f"Re-checking {min(len(due), max_checks)} of {len(due)} skipped products due for a price check.")
+        for nid in due[:max_checks]:
+            cat, pid, slug = by_id[nid]
+            time.sleep(DELAY)
+            page = fetch(f"{BASE}/en/{cat}/{pid}-{slug}.html")
+            if page is None:
+                O.record_check(checks, offers, "ninnin", nid, "error")
+            else:
+                judge_skipped(pid, parse_product(page, cat, pid, slug))
+            checked += 1
     except Stop as e:
         log.warning(f"Ending the run early and keeping progress ({e}).")
 
     SKIP_FILE.write_text(json.dumps(sorted(skip)))
+    O.save_checks(CHECKS_FILE, checks)
     O.save(offers)
-    log.info(f"Done. New: {new} | Skipped (goods/duplicates): {skipped} | Nin-Nin-Game rows: {len(mine)}")
+    log.info(f"Done. New: {new} | Skipped (goods/duplicates): {skipped} | Price checks: {checked} | "
+             f"Nin-Nin-Game rows: {len(mine)} | offers: {sum(o['source'] == 'ninnin' for v in offers.values() for o in v)}")
     h.write_outputs(others_rows + list(mine.values()), new, "ninnin")
     return 0
 
@@ -397,4 +427,6 @@ def main(max_new: int) -> int:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Nin-Nin-Game -> Hatsune Miku Figure Scraper")
     ap.add_argument("--max", type=int, default=MAX_NEW, help="Max product pages to fetch")
-    sys.exit(main(ap.parse_args().max))
+    ap.add_argument("--offer-checks", type=int, default=OFFER_CHECKS, help="Skipped products to re-check for prices")
+    args = ap.parse_args()
+    sys.exit(main(args.max, args.offer_checks))
