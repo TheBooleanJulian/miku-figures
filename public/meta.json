@@ -1,8 +1,8 @@
 {
-  "total_figures": 2656,
-  "new_this_run": 0,
+  "total_figures": 2658,
+  "new_this_run": 1,
   "by_type": {
-    "Prize": 998,
+    "Prize": 1000,
     "Other": 487,
     "Scale": 383,
     "Plush / Soft": 381,
@@ -32,7 +32,7 @@
     "2023": 160,
     "2024": 294,
     "2025": 266,
-    "2026": 260,
+    "2026": 261,
     "2027": 85,
     "2028": 1
   },
@@ -70,13 +70,13 @@
   },
   "by_source": {
     "hlj": 750,
-    "ninnin": 383,
+    "ninnin": 384,
     "latendo": 78,
     "gsc": 40,
     "solaris": 573,
     "toycoin": 18,
-    "mfl": 814
+    "mfl": 815
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-08T06:51:46.713586+00:00"
+  "last_updated": "2026-12-09T04:33:09.725951+00:00"
 }
