@@ -30,3 +30,5 @@ npm-debug.log*
 
 # Local tool state, never commit
 .claude/
+# Google Drive / Windows folder metadata, never commit
+desktop.ini
