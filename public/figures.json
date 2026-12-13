@@ -60376,6 +60376,37 @@
     "handle": "114096"
   },
   {
+    "id": "MF129566",
+    "name": "Piapro Characters - Hatsune Miku - Figurizm Alpha - Daybreak",
+    "manufacturer": "Sega Fave",
+    "release_date": null,
+    "year": null,
+    "type": "Prize",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": null,
+    "price_usd": null,
+    "image_url": "https://cdn.myfigurelist.com/figure-images/ac3df480-ce98-39a1-ad2f-ec9d82b937aa/Piapro-Characters-Hatsune-Miku-Figurizm-Alpha-Daybreak_b08a7d54-5399-3b52-a86c-469962cd0c3d.jpg",
+    "detail_url": "https://myfigurelist.com/figure/129566/",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Prize",
+      "Sega Fave",
+      "Piapro Characters"
+    ],
+    "description": "",
+    "dimensions": null,
+    "material": null,
+    "barcode": null,
+    "mfc_owned_count": null,
+    "series": "Piapro Characters",
+    "category": null,
+    "item_type": null,
+    "source": "mfl",
+    "handle": "129566"
+  },
+  {
     "id": "MF126958",
     "name": "Piapro Characters - Hatsune Miku - Figurizm Alpha - Afternoon",
     "manufacturer": "Sega Fave",
@@ -72630,6 +72661,36 @@
     "handle": "piapro-characters-hatsune-miku-luminasta-live-support-ver-sega-1"
   },
   {
+    "id": "SJ7071549390891",
+    "name": "Hatsune Miku Luminasta Live Support Ver.",
+    "manufacturer": "SEGA",
+    "release_date": null,
+    "year": null,
+    "type": "Prize",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": null,
+    "price_usd": 0.0,
+    "image_url": null,
+    "detail_url": "https://solarisjapan.com/products/piapro-characters-hatsune-miku-luminasta-live-support-ver-sega",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Prize",
+      "SEGA"
+    ],
+    "description": "",
+    "dimensions": null,
+    "material": null,
+    "barcode": "NOEAN3531662832",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Figure",
+    "source": "solaris",
+    "handle": "piapro-characters-hatsune-miku-luminasta-live-support-ver-sega"
+  },
+  {
     "id": "SJ7071551717419",
     "name": "Hatsune Miku Luminasta Live Stage Ver.",
     "manufacturer": "SEGA",
@@ -75977,6 +76038,36 @@
     "handle": "hatsune-miku-project-diva-mega-39s-hatsune-miku-figurizm-catch-the-wave-sega"
   },
   {
+    "id": "SJ6844383592491",
+    "name": "Hatsune Miku F:Nex Tenitol Set with Effect Board (FuRyu) [Shop Exclusive]",
+    "manufacturer": "FuRyu",
+    "release_date": null,
+    "year": null,
+    "type": "Prize",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": null,
+    "price_usd": 0.0,
+    "image_url": "https://cdn.shopify.com/s/files/1/0318/2649/products/AMU-TNL0003_01-removebg-preview.png?v=1652090764",
+    "detail_url": "https://solarisjapan.com/products/piapro-characters-hatsune-miku-f-nex-tenitol-set-with-effect-board-furyu-shop-exclusive",
+    "events": [],
+    "illustrator": null,
+    "tags": [
+      "Prize",
+      "FuRyu"
+    ],
+    "description": "",
+    "dimensions": null,
+    "material": null,
+    "barcode": "NOEAN12646029",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Figure",
+    "source": "solaris",
+    "handle": "piapro-characters-hatsune-miku-f-nex-tenitol-set-with-effect-board-furyu-shop-exclusive"
+  },
+  {
     "id": "SJ1817244270649",
     "name": "Hatsune Miku F:Nex 1/7 Miku With You 2018 Ver.",
     "manufacturer": "FuRyu",
@@ -77058,6 +77149,39 @@
     "item_type": "Figure",
     "source": "solaris",
     "handle": "good-smile-racing-hatsune-miku-dioramansion-150-racing-miku-2017-pit-a-racing-2017-ver-good-smile-company-plm"
+  },
+  {
+    "id": "SJ1594975518777",
+    "name": "Hatsune Miku Dioramansion 150 Racing Miku 2015 Ver. Pit Racing 2015 ver. (Good Smile Company, PLM)",
+    "manufacturer": "Good Smile Company As Distributor, PLM As Manufacturer",
+    "release_date": null,
+    "year": null,
+    "type": "Other",
+    "scale": null,
+    "price_jpy": null,
+    "price_sgd": null,
+    "price_usd": 19.57,
+    "image_url": "https://cdn.shopify.com/s/files/1/0318/2649/products/41mTZultOpL.jpg?v=1571443927",
+    "detail_url": "https://solarisjapan.com/products/good-smile-racing-hatsune-miku-dioramansion-150-racing-miku-2015-ver-pit-racing-2015-ver-good-smile-company-plm",
+    "events": [
+      "Racing Miku"
+    ],
+    "illustrator": null,
+    "tags": [
+      "Other",
+      "Racing Miku",
+      "Good Smile Company As Distributor, PLM As Manufacturer"
+    ],
+    "description": "",
+    "dimensions": null,
+    "material": null,
+    "barcode": "4562292884349",
+    "mfc_owned_count": null,
+    "series": null,
+    "category": null,
+    "item_type": "Figure",
+    "source": "solaris",
+    "handle": "good-smile-racing-hatsune-miku-dioramansion-150-racing-miku-2015-ver-pit-racing-2015-ver-good-smile-company-plm"
   },
   {
     "id": "SJ2192402776121",
