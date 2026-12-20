@@ -1,9 +1,9 @@
 {
-  "total_figures": 2695,
-  "new_this_run": 1,
+  "total_figures": 2696,
+  "new_this_run": 0,
   "by_type": {
     "Prize": 1020,
-    "Other": 497,
+    "Other": 498,
     "Scale": 386,
     "Plush / Soft": 381,
     "Nendoroid": 290,
@@ -39,7 +39,7 @@
   "by_event": {
     "Snow Miku": 181,
     "Project DIVA": 164,
-    "Racing Miku": 159,
+    "Racing Miku": 160,
     "Anniversary / Birthday": 120,
     "Cinnamoroll": 96,
     "Sakura Miku": 67,
@@ -73,10 +73,10 @@
     "ninnin": 384,
     "latendo": 78,
     "gsc": 40,
-    "solaris": 591,
+    "solaris": 592,
     "toycoin": 18,
     "mfl": 828
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-19T22:06:45.041176+00:00"
+  "last_updated": "2026-12-20T22:21:44.487906+00:00"
 }
