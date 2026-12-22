@@ -50,7 +50,7 @@ Miku Figures is a searchable, filterable archive of the Hatsune Miku figures lis
 
 ## Screenshots
 
-_Screenshots coming soon — `assets/miku-figures-logo.png` (shown above) is the project's logo, not an app screenshot._
+![Catalogue grid of figures with filters for type, theme, price and release](docs/screenshots/catalogue.jpg)
 
 ## Quick Start
 
