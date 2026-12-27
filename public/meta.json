@@ -1,6 +1,6 @@
 {
   "total_figures": 2714,
-  "new_this_run": 1,
+  "new_this_run": 0,
   "by_type": {
     "Prize": 1025,
     "Other": 508,
@@ -78,5 +78,5 @@
     "mfl": 831
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-26T22:51:28.143003+00:00"
+  "last_updated": "2026-12-27T22:59:28.728996+00:00"
 }
