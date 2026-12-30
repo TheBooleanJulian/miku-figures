@@ -1,12 +1,12 @@
 {
-  "total_figures": 2714,
+  "total_figures": 2716,
   "new_this_run": 0,
   "by_type": {
-    "Prize": 1025,
+    "Prize": 1026,
     "Other": 508,
     "Scale": 386,
     "Plush / Soft": 383,
-    "Nendoroid": 290,
+    "Nendoroid": 291,
     "Figma": 56,
     "Mini / Petite": 28,
     "Pop Up Parade": 28,
@@ -33,11 +33,11 @@
     "2024": 294,
     "2025": 266,
     "2026": 269,
-    "2027": 91,
+    "2027": 92,
     "2028": 2
   },
   "by_event": {
-    "Snow Miku": 183,
+    "Snow Miku": 184,
     "Racing Miku": 166,
     "Project DIVA": 164,
     "Anniversary / Birthday": 121,
@@ -70,13 +70,13 @@
   },
   "by_source": {
     "hlj": 758,
-    "ninnin": 386,
+    "ninnin": 387,
     "latendo": 78,
     "gsc": 42,
-    "solaris": 601,
+    "solaris": 602,
     "toycoin": 18,
     "mfl": 831
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-27T22:59:28.728996+00:00"
+  "last_updated": "2026-12-30T00:22:07.791267+00:00"
 }
