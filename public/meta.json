@@ -1,14 +1,14 @@
 {
-  "total_figures": 2716,
-  "new_this_run": 0,
+  "total_figures": 2725,
+  "new_this_run": 7,
   "by_type": {
-    "Prize": 1026,
-    "Other": 508,
+    "Prize": 1027,
+    "Other": 515,
     "Scale": 386,
     "Plush / Soft": 383,
     "Nendoroid": 291,
     "Figma": 56,
-    "Mini / Petite": 28,
+    "Mini / Petite": 29,
     "Pop Up Parade": 28,
     "Bust": 10
   },
@@ -32,7 +32,7 @@
     "2023": 160,
     "2024": 294,
     "2025": 266,
-    "2026": 269,
+    "2026": 276,
     "2027": 92,
     "2028": 2
   },
@@ -70,13 +70,13 @@
   },
   "by_source": {
     "hlj": 758,
-    "ninnin": 387,
+    "ninnin": 388,
     "latendo": 78,
     "gsc": 42,
-    "solaris": 602,
+    "solaris": 603,
     "toycoin": 18,
-    "mfl": 831
+    "mfl": 838
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-30T00:22:07.791267+00:00"
+  "last_updated": "2026-12-31T00:33:44.729016+00:00"
 }
