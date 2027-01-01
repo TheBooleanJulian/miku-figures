@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T09:06:20+00:00",
+  "updated": "2027-01-01T00:14:12+00:00",
   "items": [
     {
       "id": "piapro:108095",
@@ -115,19 +115,6 @@
       "release_text": "2027年1月予定",
       "release_month": "2027-01",
       "image_url": "https://blog.piapro.net/wp-content/uploads/2026/08/i2608106.jpg",
-      "kind": "figure",
-      "matched_figure_id": null
-    },
-    {
-      "id": "piapro:104105",
-      "source": "piapro",
-      "title": "【フィギュア】「ねんどろいど 初音ミク M@GICAL☆CURE! LOVE ♥ SHOT! Ver.」 予約締め切り間近！",
-      "url": "https://blog.piapro.net/2026/08/j2608181.html",
-      "announced": "2026-08-18",
-      "maker": null,
-      "release_text": "2026年12月予定",
-      "release_month": "2026-12",
-      "image_url": "https://blog.piapro.net/wp-content/uploads/2026/08/j2608182-300x300.jpg",
       "kind": "figure",
       "matched_figure_id": null
     },

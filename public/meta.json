@@ -1,9 +1,9 @@
 {
-  "total_figures": 2725,
-  "new_this_run": 7,
+  "total_figures": 2726,
+  "new_this_run": 1,
   "by_type": {
     "Prize": 1027,
-    "Other": 515,
+    "Other": 516,
     "Scale": 386,
     "Plush / Soft": 383,
     "Nendoroid": 291,
@@ -48,7 +48,7 @@
     "Christmas": 28,
     "Gundam": 26,
     "Symphony": 22,
-    "Miku with You": 19,
+    "Miku with You": 20,
     "Rody": 17,
     "Miku Expo": 16,
     "Rascal": 13,
@@ -75,8 +75,8 @@
     "gsc": 42,
     "solaris": 603,
     "toycoin": 18,
-    "mfl": 838
+    "mfl": 839
   },
   "scrape_mode": "mfl",
-  "last_updated": "2026-12-31T00:33:44.729016+00:00"
+  "last_updated": "2027-01-01T00:14:04.238549+00:00"
 }
